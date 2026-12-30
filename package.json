@@ -1,0 +1,27 @@
+{
+  "name": "obsicons",
+  "version": "1.0.0",
+  "description": "Plugin de Obsidian que muestra imágenes personalizadas junto a carpetas y notas en el Explorador de archivos.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "imagenes",
+    "explorador"
+  ],
+  "author": "abismalmx",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "5.9.3"
+  }
+}

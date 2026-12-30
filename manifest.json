@@ -1,0 +1,10 @@
+{
+  "id": "obsicons",
+  "name": "Obsicons",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Muestra imágenes personalizadas junto a tus carpetas y notas en el Explorador de archivos. Funciona en escritorio y móvil.",
+  "author": "abismalmx",
+  "authorUrl": "https://github.com/abismalmx",
+  "isDesktopOnly": false
+}
