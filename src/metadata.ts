@@ -373,7 +373,20 @@ const SVG_METADATA_ATTRIBUTES = new Set([
 ]);
 
 function cleanSvgFallback(text: string): string {
-  let clean = text.replace(/<!--[\s\S]*?-->/g, "");
+  const commentFree: string[] = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const start = text.indexOf("<!--", cursor);
+    if (start === -1) {
+      commentFree.push(text.slice(cursor));
+      break;
+    }
+    const end = text.indexOf("-->", start + 4);
+    if (end === -1) return text;
+    commentFree.push(text.slice(cursor, start));
+    cursor = end + 3;
+  }
+  let clean = commentFree.join("");
   for (const name of ["metadata", "title", "desc"]) {
     clean = clean.replace(new RegExp(`<${name}\\b[^>]*\\/>`, "gi"), "");
     clean = clean.replace(new RegExp(`<${name}\\b[^>]*>[\\s\\S]*?<\\/${name}\\s*>`, "gi"), "");
