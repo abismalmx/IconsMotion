@@ -28,7 +28,7 @@ Local filesystem scans ran on 2026-12-29. In the working directory, Gitleaks 8.3
 
 The original working directory has no `.git` metadata, so its prior staged/untracked state and any history that existed before publication could not be scanned. The published repository history was scanned separately with Gitleaks and TruffleHog after creation. These local scans are not evidence about GitHub alerts.
 
-The public repository is [abismalmx/IconsMotion](https://github.com/abismalmx/IconsMotion). Its root `SECURITY.md` is the security policy. GitHub private vulnerability reporting, Dependabot vulnerability alerts and security updates, secret scanning, and push protection are enabled. `.github/workflows/codeql.yml` is the advanced CodeQL setup; its latest run passed and there are no open CodeQL alerts. Renovate configuration is present, but app access/onboarding and bot activity are not confirmed.
+The public repository is [abismalmx/IconsMotion](https://github.com/abismalmx/IconsMotion). Its root `SECURITY.md` is the security policy. `.github/workflows/codeql.yml` configures CodeQL, `.github/workflows/ci.yml` runs type checking, tests, and a production build, and `.github/workflows/osv-scanner.yml` scans dependencies on pushes, pull requests, tags, and weekly. Renovate configuration is present; app access/onboarding and bot activity are not confirmed.
 
 ## Response process
 

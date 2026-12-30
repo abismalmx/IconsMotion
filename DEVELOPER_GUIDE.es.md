@@ -68,9 +68,11 @@ npm run build
 
 Las pruebas cubren comportamiento de modelo, servicio, traducciones y validación con objetos de prueba. No ejecutan Obsidian ni demuestran compatibilidad con todos los dispositivos móviles, escritorios o temas. El README registra emulación móvil en Obsidian 1.16.2, no pruebas en dispositivos físicos.
 
+GitHub Actions ejecuta la comprobación de tipos, las pruebas y la compilación de producción en cada push a `main` y en solicitudes de cambios. CodeQL analiza el código y OSV-Scanner revisa las dependencias en pushes, solicitudes de cambios, etiquetas y cada semana. La comprobación de OSV exclusiva para solicitudes de cambios aparece como omitida en los pushes; es lo esperado.
+
 ## Dependencias y publicación
 
-El único manifiesto de dependencias es `package.json`, con `package-lock.json`; todos los paquetes listados se usan para desarrollo/compilación. Las API de Obsidian son externas al bundle. La configuración Renovate está en `renovate.json`; podrá proponer actualizaciones npm cuando la app tenga acceso al repositorio y complete la incorporación. No se pudo verificar acceso ni actividad porque este checkout no está asociado a un repositorio GitHub detectable.
+El único manifiesto de dependencias es `package.json`, con `package-lock.json`; todos los paquetes listados se usan para desarrollo/compilación. Las API de Obsidian son externas al bundle. La configuración Renovate está en `renovate.json`; podrá proponer actualizaciones npm cuando la app tenga acceso al repositorio y complete la incorporación.
 
 Para publicar, genera `main.js` de producción, inclúyelo con `manifest.json` y `styles.css`, y mantén sincronizadas las versiones de `manifest.json` y `versions.json`. Revisa la carpeta de publicación y los documentos de seguridad/licencia. No incluyas `node_modules/`, datos locales de bóvedas ni credenciales privadas.
 

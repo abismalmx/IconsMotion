@@ -28,7 +28,7 @@ El 2026-12-29 se ejecutaron análisis locales del sistema de archivos. En el dir
 
 El directorio de trabajo original no tiene metadatos `.git`, así que no se pudo analizar su estado previo staged/untracked ni ningún historial anterior a la publicación. El historial del repositorio publicado se analizó por separado con Gitleaks y TruffleHog. Estos análisis locales no demuestran el estado de las alertas de GitHub.
 
-El repositorio público es [abismalmx/IconsMotion](https://github.com/abismalmx/IconsMotion). El `SECURITY.md` de su raíz es la política de seguridad. Están activadas la divulgación privada de vulnerabilidades, las alertas y actualizaciones de seguridad de Dependabot, secret scanning y push protection. `.github/workflows/codeql.yml` configura CodeQL avanzado; su última ejecución terminó correctamente y no hay alertas abiertas. La configuración de Renovate está presente, pero no se han confirmado el acceso/incorporación de la app ni la actividad del bot.
+El repositorio público es [abismalmx/IconsMotion](https://github.com/abismalmx/IconsMotion). El `SECURITY.md` de su raíz es la política de seguridad. `.github/workflows/codeql.yml` configura CodeQL; `.github/workflows/ci.yml` ejecuta la comprobación de tipos, las pruebas y la compilación de producción; y `.github/workflows/osv-scanner.yml` revisa dependencias en pushes, solicitudes de cambios, etiquetas y cada semana. La configuración de Renovate está presente, pero no se han confirmado el acceso/incorporación de la app ni la actividad del bot.
 
 ## Proceso de respuesta
 

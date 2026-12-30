@@ -68,9 +68,11 @@ npm run build
 
 The test suite exercises pure model, service, localization, and validation behavior with test doubles. It does not launch Obsidian or prove compatibility on every desktop/mobile device or theme. The README records mobile emulation in Obsidian 1.16.2, not physical-device testing.
 
+GitHub Actions runs the type check, test suite, and production build on pushes to `main` and pull requests. CodeQL analyzes the source, while OSV-Scanner checks dependencies on pushes, pull requests, tags, and a weekly schedule. The PR-only OSV check is expected to be skipped on pushes.
+
 ## Dependency and release workflow
 
-The only dependency manifest is `package.json`, with `package-lock.json`; all listed packages are development/build dependencies. Obsidian APIs are external to the runtime bundle. Renovate configuration is in `renovate.json`; it can propose npm updates after the Renovate app is granted access and completes onboarding. App access and activity have not been verified because the GitHub repository is not available from this checkout.
+The only dependency manifest is `package.json`, with `package-lock.json`; all listed packages are development/build dependencies. Obsidian APIs are external to the runtime bundle. Renovate configuration is in `renovate.json`; it can propose npm updates after the Renovate app is granted access and completes onboarding.
 
 For a release, build production `main.js`, include it with `manifest.json` and `styles.css`, and keep version numbers aligned in `manifest.json` and `versions.json`. Review the full publication folder and security/license docs before distributing. Do not commit `node_modules/`, local vault data, or private credentials.
 
