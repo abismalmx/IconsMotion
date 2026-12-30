@@ -1,5 +1,15 @@
 /* IconsMotion: estilos del plugin */
 
+/* Selector de archivos oculto que abre el diálogo nativo del sistema. */
+.iconsmotion-file-picker-input {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
 /* Icono decorativo en las filas del Explorador de archivos.
    El margen vertical negativo compensa el tamaño del icono para que su caja de
    diseño mida una altura de línea (1lh) y la fila nativa no cambie de altura. */

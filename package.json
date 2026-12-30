@@ -1,6 +1,6 @@
 {
   "name": "iconsmotion",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Plugin de Obsidian que muestra imágenes personalizadas junto a carpetas y notas en el Explorador de archivos.",
   "main": "main.js",
   "private": true,

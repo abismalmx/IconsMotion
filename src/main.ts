@@ -1,4 +1,4 @@
-import { getLanguage, Menu, moment, Notice, Plugin, TAbstractFile, TFile } from "obsidian";
+import { Menu, moment, Notice, Plugin, TAbstractFile, TFile } from "obsidian";
 import { IMAGES_DIR, LEGACY_PLUGIN_ID, PLUGIN_ID, sanitizeStoredData } from "./model.ts";
 import { IconsMotionService, type ChangeReason, type PersistenceResult } from "./service.ts";
 import {
@@ -15,14 +15,6 @@ import { ImagePickerModal } from "./modals.ts";
 import { isAssignableTarget } from "./targets.ts";
 
 function detectObsidianLocale(): string {
-  try {
-    if (typeof getLanguage === "function") {
-      const language = getLanguage();
-      if (typeof language === "string" && language.trim()) return language;
-    }
-  } catch {
-    // API no disponible en versiones antiguas de Obsidian.
-  }
   try {
     if (moment && typeof moment.locale === "function") {
       const language = moment.locale();

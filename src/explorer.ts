@@ -16,8 +16,8 @@ export class ExplorerIntegration {
 
   private readonly handleClick = (event: MouseEvent): void => {
     const target = event.target;
-    if (!(target instanceof Element)) return;
-    const row = target.closest<HTMLElement>(ROW_SELECTOR);
+    if (!target || typeof (target as Node).nodeType !== "number" || (target as Node).nodeType !== 1) return;
+    const row = (target as Element).closest<HTMLElement>(ROW_SELECTOR);
     if (!row) return;
     if (!row.closest(CONTAINER_SELECTOR)) return;
     const path = row.getAttribute("data-path");
@@ -99,8 +99,9 @@ export class ExplorerIntegration {
 
   private touchesContainer(mutation: MutationRecord): boolean {
     const check = (node: Node): boolean => {
-      if (!(node instanceof Element)) return false;
-      return node.matches(CONTAINER_SELECTOR) || node.querySelector(CONTAINER_SELECTOR) !== null;
+      if (node.nodeType !== 1) return false;
+      const element = node as Element;
+      return element.matches(CONTAINER_SELECTOR) || element.querySelector(CONTAINER_SELECTOR) !== null;
     };
     for (const node of Array.from(mutation.addedNodes)) {
       if (check(node)) return true;

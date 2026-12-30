@@ -7,12 +7,7 @@ export function pickImageFile(): Promise<File | null> {
     input.accept = ACCEPT_ATTRIBUTE;
     input.setAttribute("aria-hidden", "true");
     input.tabIndex = -1;
-    input.style.position = "fixed";
-    input.style.left = "-9999px";
-    input.style.top = "0";
-    input.style.width = "1px";
-    input.style.height = "1px";
-    input.style.opacity = "0";
+    input.addClass("iconsmotion-file-picker-input");
 
     let settled = false;
     const finish = (file: File | null): void => {

@@ -30,7 +30,10 @@ export class IconsMotionSettingTab extends PluginSettingTab {
     this.renderSizeSetting(containerEl, texts);
     this.renderApplyAllSetting(containerEl, texts);
 
-    containerEl.createEl("h3", { text: texts.imageLibrary, cls: "iconsmotion-settings-heading" });
+    new Setting(containerEl)
+      .setName(texts.imageLibrary)
+      .setHeading()
+      .settingEl.addClass("iconsmotion-settings-heading");
     containerEl.createEl("p", {
       cls: "iconsmotion-settings-description",
       text: texts.libraryDescription,
