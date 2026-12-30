@@ -24,6 +24,7 @@ import {
   type RemoveLibraryError,
 } from "./model.ts";
 import { validateImageContent, validateImageMeta } from "./validation.ts";
+import { stripImageMetadata } from "./metadata.ts";
 
 export interface FilesystemAdapter {
   exists(path: string): Promise<boolean>;
@@ -296,6 +297,8 @@ export class ObsiconsService {
       if (contentError) {
         return { ok: false, error: contentError === "too-large" ? "too-large" : "format" };
       }
+      const cleanBytes = stripImageMetadata(meta.format, rawBytes);
+      if (validateImageContent(meta.format, cleanBytes)) return { ok: false, error: "format" };
 
       const existingIds = new Set(this.data.library.map((image) => image.id));
       let candidateImage: LibraryImage | null = null;
@@ -337,7 +340,9 @@ export class ObsiconsService {
           dirExists = false;
         }
         if (!dirExists) await this.deps.adapter.mkdir(this.imagesDir);
-        await this.deps.adapter.writeBinary(fullPath, rawBytes);
+        const savedBytes = new Uint8Array(cleanBytes.byteLength);
+        savedBytes.set(cleanBytes);
+        await this.deps.adapter.writeBinary(fullPath, savedBytes.buffer);
       } catch {
         await this.tryRemove(fullPath);
         return { ok: false, error: "storage" };

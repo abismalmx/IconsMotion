@@ -33,7 +33,7 @@ Obsicons es un plugin de Obsidian que muestra una imagen personalizada junto a c
 
 ## Privacidad y límites
 
-El código del plugin no realiza solicitudes de red ni usa cuentas o telemetría. Los bytes de las imágenes importadas se copian a la bóveda sin quitar metadatos; pueden conservar GPS u otros datos incrustados. Los filtros SVG rechazan varios patrones de contenido activo o remoto, pero no constituyen una garantía general de seguridad XML. Consulta la [guía de seguridad](SECURITY.es.md).
+El código del plugin no realiza solicitudes de red ni usa cuentas o telemetría. Al importar, Obsicons elimina metadatos identificables comunes de los formatos admitidos sin recomprimir los píxeles ni aplanar las animaciones. Conserva los perfiles de color y la orientación para mantener la apariencia. Todo se procesa localmente. Los filtros SVG rechazan varios patrones de contenido activo o remoto, pero no constituyen una garantía general de seguridad XML. Consulta la [guía de seguridad](SECURITY.es.md).
 
 El manifiesto declara soporte móvil. La comprobación de interfaz documentada usó emulación móvil de Obsidian 1.16.2; no se probaron dispositivos Android o iOS físicos. El código y los recursos propios usan los términos personalizados no comerciales de [`LICENSE`](LICENSE), que exigen conservar un crédito visible del autor en las copias distribuidas. Solicitudes de permiso comercial: `abismalmx.splurge748@8shield.net`. Los gráficos de muestra derivados de Twemoji tienen términos CC BY 4.0 y atribución en `imagenes-de-prueba/LEEME.md`. Consulta [`LICENSING.md`](LICENSING.md) para conocer alcance y detalles.
 

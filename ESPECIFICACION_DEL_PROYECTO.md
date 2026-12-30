@@ -170,7 +170,7 @@ No guardar rutas absolutas de la computadora. No guardar contenido de notas. Par
 ## Privacidad y seguridad
 
 - Todo se procesa localmente en la bóveda; no hay cuentas, telemetría ni servicios remotos.
-- Las imágenes pueden contener metadatos como ubicación GPS. El MVP las conserva sin modificarlas; documentar este comportamiento. No subirlas a terceros.
+- Al importar imágenes, eliminar metadatos identificables comunes de PNG, JPEG, WebP, GIF y SVG sin recomprimir píxeles rasterizados ni perder fotogramas o controles de animación. Conservar perfiles de color y la orientación necesaria para mantener la apariencia. Todo el saneamiento se ejecuta localmente; documentar que no elimina información visible en los píxeles ni extensiones propietarias desconocidas.
 - Validar extensión y tipo de imagen, manejar nombres de forma segura y almacenar dentro de la carpeta propia del plugin usando la API de archivos de Obsidian.
 - No confiar únicamente en el atributo `accept` del selector: validar de nuevo tras elegir el archivo.
 - No reutilizar código de OmniSync sin una decisión explícita. Su repositorio declara licencia PolyForm Noncommercial 1.0.0, que restringe el uso comercial; aquí se usa únicamente como referencia del enfoque de guardar datos bajo `.obsidian/plugins/`.

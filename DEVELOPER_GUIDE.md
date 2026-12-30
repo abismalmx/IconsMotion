@@ -10,6 +10,7 @@ The project root is the active source tree. `github/` is the self-contained publ
 | `src/service.ts` | Serialized library/data operations, image writes/deletes, URL cache, assignment changes, and startup cleanup. |
 | `src/model.ts` | Data types, defaults, schema version 2, sanitization, path remapping, and cleanup planning. |
 | `src/validation.ts` | Image metadata, size, binary signature, and SVG checks. |
+| `src/metadata.ts` | Lossless format-aware removal of common descriptive image metadata while preserving animation and appearance-critical data. |
 | `src/explorer.ts` | Adds and removes decorative images in File explorer rows and manages observers/cache. |
 | `src/modals.ts`, `src/settings.ts` | Assignment dialog and settings/library UI. |
 | `src/texts.ts` | English and Spanish interface strings. |
@@ -39,7 +40,7 @@ On rename, `src/model.ts` remaps assignment and size keys for the moved path and
 
 ## Data and security boundaries
 
-The plugin stores no note body, absolute device path, account data, or telemetry. It makes no network requests in the inspected source. It copies selected image bytes unchanged, so metadata remains. Image validation in `src/validation.ts` checks PNG/JPEG/GIF/WebP signatures and applies a pattern-based SVG filter; rendering uses image elements, not SVG markup inserted into the DOM. This is defense in depth, not a complete SVG sanitizer.
+The plugin stores no note body, absolute device path, account data, or telemetry. It makes no network requests in the inspected source. During import, `src/metadata.ts` removes common identifying metadata from PNG, JPEG, WebP, GIF, and SVG without decoding or recompressing raster pixels. It preserves color profiles, orientation, and animation data needed for the same appearance. Image validation in `src/validation.ts` checks PNG/JPEG/GIF/WebP signatures and applies a pattern-based SVG filter; rendering uses image elements, not SVG markup inserted into the DOM. This is defense in depth, not a complete SVG sanitizer or a guarantee against unknown proprietary metadata.
 
 Important invariants when contributing:
 

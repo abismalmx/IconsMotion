@@ -85,7 +85,7 @@ export const TEXTS_ES: Texts = {
     "Reutiliza imágenes ya importadas en cualquier carpeta o nota sin volver a copiarlas.",
   formatsHint: `Formatos admitidos: PNG, JPG, WebP, GIF y SVG. Tamaño máximo: ${MAX_IMAGE_MB} MB por archivo.`,
   storageInfo: (imagesPath: string) =>
-    `Los archivos se guardan en ${imagesPath} y no aparecen como notas ni adjuntos. Las imágenes se conservan tal cual: si contienen metadatos como la ubicación GPS, no se eliminan ni se envían a servicios externos.`,
+    `Los archivos se guardan en ${imagesPath} y no aparecen como notas ni adjuntos. Al importar, Obsicons elimina metadatos descriptivos comunes, como GPS, autor, comentarios y fechas, sin recomprimir la imagen. Conserva perfiles de color y orientación para mantener su apariencia y los fotogramas de animaciones. Todo se procesa localmente.`,
   formatError: "Este archivo no parece ser una imagen compatible.",
   storageError:
     "No se pudo guardar la imagen en la bóveda. Comprueba el espacio disponible e inténtalo de nuevo.",
@@ -172,7 +172,7 @@ export const TEXTS_EN: Texts = {
     "Reuse images you already imported in any folder or note without copying them again.",
   formatsHint: `Supported formats: PNG, JPG, WebP, GIF and SVG. Maximum size: ${MAX_IMAGE_MB} MB per file.`,
   storageInfo: (imagesPath: string) =>
-    `Files are stored in ${imagesPath} and do not appear as notes or attachments. Images are kept as they are: if they contain metadata such as GPS location, it is not removed or sent to external services.`,
+    `Files are stored in ${imagesPath} and do not appear as notes or attachments. On import, Obsicons removes common descriptive metadata such as GPS, author, comments, and dates without recompressing the image. It keeps color profiles and orientation to preserve appearance, along with animation frames. Processing stays local.`,
   formatError: "This file doesn't look like a supported image.",
   storageError:
     "Couldn't save the image to the vault. Check available space and try again.",

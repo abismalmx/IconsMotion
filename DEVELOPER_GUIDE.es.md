@@ -10,6 +10,7 @@ La raíz del proyecto es el árbol activo del código fuente. `github/` es la co
 | `src/service.ts` | Operaciones serializadas de datos y biblioteca, escritura/borrado de imágenes, caché de URL, asignaciones y limpieza inicial. |
 | `src/model.ts` | Tipos, valores iniciales, esquema 2, saneamiento, actualización de rutas y planificación de limpieza. |
 | `src/validation.ts` | Validación de metadatos, tamaño, firmas binarias y SVG. |
+| `src/metadata.ts` | Eliminación sin pérdida y específica por formato de metadatos descriptivos comunes; conserva animación y datos necesarios para la apariencia. |
 | `src/explorer.ts` | Añade y quita imágenes decorativas de filas del Explorador y administra observadores/caché. |
 | `src/modals.ts`, `src/settings.ts` | Ventana de asignación e interfaz de ajustes/biblioteca. |
 | `src/texts.ts` | Textos de interfaz en español e inglés. |
@@ -39,7 +40,7 @@ Al renombrar, `src/model.ts` actualiza claves de asignaciones y tamaños del ele
 
 ## Datos y límites de seguridad
 
-El plugin no guarda contenido de notas, rutas absolutas del dispositivo, cuentas ni telemetría. El código inspeccionado no realiza solicitudes de red. Copia los bytes de las imágenes sin cambios, por lo que conserva metadatos. `src/validation.ts` comprueba firmas de PNG/JPEG/GIF/WebP y filtra patrones SVG; la interfaz usa elementos de imagen y no inserta el marcado SVG en el DOM. Es defensa adicional, no un saneador SVG completo.
+El plugin no guarda contenido de notas, rutas absolutas del dispositivo, cuentas ni telemetría. El código inspeccionado no realiza solicitudes de red. Durante la importación, `src/metadata.ts` elimina metadatos identificables comunes de PNG, JPEG, WebP, GIF y SVG sin decodificar ni recomprimir píxeles rasterizados. Conserva perfiles de color, orientación y datos de animación necesarios para mantener la apariencia. `src/validation.ts` comprueba firmas de PNG/JPEG/GIF/WebP y filtra patrones SVG; la interfaz usa elementos de imagen y no inserta el marcado SVG en el DOM. Esto no es un saneador SVG completo ni garantiza la eliminación de metadatos propietarios desconocidos.
 
 Invariantes importantes al contribuir:
 
