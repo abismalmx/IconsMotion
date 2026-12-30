@@ -1,5 +1,6 @@
 export const SCHEMA_VERSION = 2;
-export const PLUGIN_ID = "obsicons";
+export const PLUGIN_ID = "iconsmotion";
+export const LEGACY_PLUGIN_ID = "obsicons";
 export const IMAGES_DIR = "images";
 export const MIN_LOGO_SIZE = 12;
 export const MAX_LOGO_SIZE = 24;
@@ -7,7 +8,7 @@ export const DEFAULT_LOGO_SIZE = 16;
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 export const MAX_IMAGE_MB = MAX_IMAGE_BYTES / (1024 * 1024);
 export const MAX_IMAGE_NAME_LENGTH = 120;
-export const PLUGIN_IMAGES_DISPLAY_PATH = ".obsidian/plugins/obsicons/images/";
+export const PLUGIN_IMAGES_DISPLAY_PATH = ".obsidian/plugins/iconsmotion/images/";
 
 export const IMAGE_FORMATS = ["png", "jpg", "webp", "gif", "svg"] as const;
 export type ImageFormat = (typeof IMAGE_FORMATS)[number];
@@ -30,7 +31,7 @@ export interface LibraryImage {
   format: ImageFormat;
 }
 
-export interface ObsiconsData {
+export interface IconsMotionData {
   schemaVersion: number;
   /** Tamaño predeterminado de los logos en píxeles. */
   logoSize: number;
@@ -46,7 +47,7 @@ export type AssignError = "invalid" | "not-found" | "storage";
 export type RemoveLibraryError = "not-found" | "storage";
 
 export interface StartupCleanupPlan {
-  data: ObsiconsData;
+  data: IconsMotionData;
   removedAssignments: number;
   removedImages: number;
   removedItemSizes: number;
@@ -58,7 +59,7 @@ export interface StartupCleanupInput {
   imageFileExists: (image: LibraryImage) => boolean;
 }
 
-export function createDefaultData(): ObsiconsData {
+export function createDefaultData(): IconsMotionData {
   return {
     schemaVersion: SCHEMA_VERSION,
     logoSize: DEFAULT_LOGO_SIZE,
@@ -161,7 +162,7 @@ export function isValidVaultPath(path: unknown): path is string {
   return true;
 }
 
-export function sanitizeStoredData(raw: unknown): ObsiconsData {
+export function sanitizeStoredData(raw: unknown): IconsMotionData {
   const data = createDefaultData();
   if (!isPlainObject(raw)) return data;
 
@@ -308,7 +309,7 @@ export function countImageAssignments(assignments: Record<string, string>, image
   return count;
 }
 
-export function planStartupCleanup(data: ObsiconsData, input: StartupCleanupInput): StartupCleanupPlan {
+export function planStartupCleanup(data: IconsMotionData, input: StartupCleanupInput): StartupCleanupPlan {
   const library = data.library.filter((image) => input.imageFileExists(image));
   const validIds = new Set(library.map((image) => image.id));
   const assignments: Record<string, string> = {};

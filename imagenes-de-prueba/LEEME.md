@@ -1,6 +1,6 @@
-# Imágenes de prueba para Obsicons
+# Imágenes de prueba para IconsMotion
 
-Carpeta con imágenes seguras para probar el plugin **Obsicons**. **Todas tienen fondo transparente** (sin fondo) y están pensadas para asignarlas a carpetas y notas desde el menú contextual.
+Carpeta con imágenes seguras para probar el plugin **IconsMotion**. **Todas tienen fondo transparente** (sin fondo) y están pensadas para asignarlas a carpetas y notas desde el menú contextual.
 
 ## Contenido
 
@@ -49,7 +49,7 @@ Los 8 iconos provienen de **Twemoji**, un conjunto de emojis de código abierto:
 - Repositorio oficial: <https://github.com/jdecked/twemoji>
 - Ruta de los gráficos: `assets/svg/` del repositorio
 - Licencia de los gráficos: **CC BY 4.0** (texto completo en `Twemoji-LICENSE-GRAPHICS.txt`)
-- Atribución requerida: *Gráficos de Twemoji (<https://github.com/jdecked/twemoji>), licencia CC BY 4.0. Modificados por Obsicons: rasterizados a PNG y convertidos a WebP y GIF.*
+- Atribución requerida: *Gráficos de Twemoji (<https://github.com/jdecked/twemoji>), licencia CC BY 4.0. Modificados por IconsMotion: rasterizados a PNG y convertidos a WebP y GIF.*
 
 Los SVG son los archivos oficiales descargados sin modificar; los PNG, WebP y GIF se generaron localmente a partir de esos SVG (ver más abajo). `transparencia-parcial.png` es una creación original generada localmente para este proyecto y se dedica al dominio público (CC0).
 
@@ -75,15 +75,15 @@ Los hashes permiten comprobar que los SVG incluidos son idénticos a los publica
 - **Rasterizados localmente:** los PNG se obtuvieron con el rasterizador SVG de ImageMagick (librsvg) a partir de los SVG oficiales, con fondo transparente. Los WebP (sin pérdida, con alfa) y los GIF (con transparencia) se generaron localmente desde esos PNG. Al ser archivos nuevos generados localmente, no arrastran datos ocultos del archivo original.
 - **GIF animado:** `gif/estrella-animada.gif` se creó localmente a partir de `png/estrella.png` con 12 fotogramas de pulso (90 ms por fotograma, bucle infinito) usando una paleta compartida y transparencia en todos los fotogramas. No contiene scripts ni contenido ejecutable; es un GIF estándar.
 - **Fondo transparente comprobado:** en todos los PNG y WebP las cuatro esquinas tienen alfa 0 y hay píxeles totalmente transparentes y totalmente opacos; en los GIF el índice transparente está configurado y las esquinas son transparentes. `transparencia-parcial.png` incluye además zonas con alfa intermedio para comprobar que la transparencia parcial se ve bien en temas claros y oscuros.
-- **Validadas por el propio plugin:** los 34 archivos (8 PNG + 1 PNG extra + 8 WebP + 9 GIF, incluido el animado + 8 SVG) pasan `validateImageMeta` y `validateImageContent` de Obsicons, las mismas comprobaciones que aplica el plugin antes de copiar una imagen a la bóveda.
+- **Validadas por el propio plugin:** los 34 archivos (8 PNG + 1 PNG extra + 8 WebP + 9 GIF, incluido el animado + 8 SVG) pasan `validateImageMeta` y `validateImageContent` de IconsMotion, las mismas comprobaciones que aplica el plugin antes de copiar una imagen a la bóveda.
 - **Sin contenido ejecutable:** no hay binarios ejecutables, scripts, macros ni enlaces; son únicamente imágenes estáticas pequeñas. Los SVG están en español-neutral y se muestran en el plugin mediante `<img>`, nunca como HTML.
 
-## Cómo usarlas en Obsicons
+## Cómo usarlas en IconsMotion
 
 1. En el Explorador de archivos de Obsidian, haz clic derecho sobre una nota o carpeta.
 2. Elige **Asignar imagen** → **Elegir archivo**.
 3. Navega hasta esta carpeta (`imagenes-de-prueba/`) y selecciona cualquier archivo de `png/`, `webp/`, `gif/` o `svg/`.
-4. También puedes importar una imagen y luego reutilizarla desde **Ajustes → Obsicons → Biblioteca de imágenes**.
+4. También puedes importar una imagen y luego reutilizarla desde **Ajustes → IconsMotion → Biblioteca de imágenes**.
 
 Sugerencia para probar la transparencia: asigna el mismo icono a una nota y a una carpeta y cambia entre tema claro y oscuro; el fondo de la fila debe verse a través de las zonas transparentes del icono.
 

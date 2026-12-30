@@ -93,32 +93,32 @@ test("traduce los errores de importación a avisos en español e inglés", () =>
 test("redacta el aviso de limpieza de referencias inválidas en ambos idiomas", () => {
   assert.equal(
     getCleanedReferencesText(2, 1),
-    "Obsicons: se limpiaron 2 asignaciones no válidas y 1 imagen que faltaba en la bóveda.",
+    "IconsMotion: se limpiaron 2 asignaciones no válidas y 1 imagen que faltaba en la bóveda.",
   );
   assert.equal(
     getCleanedReferencesText(1, 0),
-    "Obsicons: se limpiaron 1 asignación no válida.",
+    "IconsMotion: se limpiaron 1 asignación no válida.",
   );
   assert.equal(
     getCleanedReferencesText(0, 2),
-    "Obsicons: se limpiaron 2 imágenes que faltaban en la bóveda.",
+    "IconsMotion: se limpiaron 2 imágenes que faltaban en la bóveda.",
   );
-  assert.equal(getCleanedReferencesText(0, 0), "Obsicons: no había referencias no válidas.");
+  assert.equal(getCleanedReferencesText(0, 0), "IconsMotion: no había referencias no válidas.");
 
   assert.equal(
     getCleanedReferencesText(2, 1, TEXTS_EN),
-    "Obsicons: cleaned up 2 invalid assignments and 1 missing image in the vault.",
+    "IconsMotion: cleaned up 2 invalid assignments and 1 missing image in the vault.",
   );
   assert.equal(
     getCleanedReferencesText(1, 0, TEXTS_EN),
-    "Obsicons: cleaned up 1 invalid assignment.",
+    "IconsMotion: cleaned up 1 invalid assignment.",
   );
   assert.equal(
     getCleanedReferencesText(0, 2, TEXTS_EN),
-    "Obsicons: cleaned up 2 missing images in the vault.",
+    "IconsMotion: cleaned up 2 missing images in the vault.",
   );
   assert.equal(
     getCleanedReferencesText(0, 0, TEXTS_EN),
-    "Obsicons: there were no invalid references.",
+    "IconsMotion: there were no invalid references.",
   );
 });

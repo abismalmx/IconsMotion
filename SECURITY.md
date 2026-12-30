@@ -6,9 +6,9 @@ Please do not publish exploit details in a public issue. Report vulnerabilities 
 
 ## Scope and security model
 
-Obsicons is a local Obsidian plugin. The inspected source uses the Obsidian vault/plugin APIs and browser APIs to read a user-selected image, validate it, write it under the plugin's configuration directory, and render it in the File explorer. The source has no account, telemetry, or network-request flow. Obsidian and the operating system remain part of the trusted computing base.
+IconsMotion is a local Obsidian plugin. The inspected source uses the Obsidian vault/plugin APIs and browser APIs to read a user-selected image, validate it, write it under the plugin's configuration directory, and render it in the File explorer. The source has no account, telemetry, or network-request flow. Obsidian and the operating system remain part of the trusted computing base.
 
-The plugin stores image bytes below `vault.configDir/plugins/obsicons/images/` and settings/assignments in Obsidian plugin data (`data.json`). It stores vault-relative item paths, image IDs, display names, formats, sizes, and language. It does not intentionally store note bodies or absolute device paths. On import, `src/metadata.ts` removes common identifying metadata such as GPS, author, comments, and timestamps from PNG, JPEG, WebP, GIF, and SVG without recompressing raster pixels or flattening animation. Color profiles and orientation are retained when needed to preserve appearance. Processing is local. Unknown proprietary metadata and information visible in the image pixels are outside this guarantee.
+The plugin stores image bytes below `vault.configDir/plugins/iconsmotion/images/` and settings/assignments in Obsidian plugin data (`data.json`). It stores vault-relative item paths, image IDs, display names, formats, sizes, and language. It does not intentionally store note bodies or absolute device paths. On import, `src/metadata.ts` removes common identifying metadata such as GPS, author, comments, and timestamps from PNG, JPEG, WebP, GIF, and SVG without recompressing raster pixels or flattening animation. Color profiles and orientation are retained when needed to preserve appearance. Processing is local. Unknown proprietary metadata and information visible in the image pixels are outside this guarantee.
 
 ## Implemented controls and limits
 
@@ -28,7 +28,7 @@ Local filesystem scans ran on 2026-12-29. In the working directory, Gitleaks 8.3
 
 The original working directory has no `.git` metadata, so its prior staged/untracked state and any history that existed before publication could not be scanned. The published repository history was scanned separately with Gitleaks and TruffleHog after creation. These local scans are not evidence about GitHub alerts.
 
-The public repository is [abismalmx/Obsicons](https://github.com/abismalmx/Obsicons). Its root `SECURITY.md` is the security policy. GitHub private vulnerability reporting, Dependabot vulnerability alerts and security updates, secret scanning, and push protection are enabled. `.github/workflows/codeql.yml` is the advanced CodeQL setup; its latest run passed and there are no open CodeQL alerts. Renovate configuration is present, but app access/onboarding and bot activity are not confirmed.
+The public repository is [abismalmx/IconsMotion](https://github.com/abismalmx/IconsMotion). Its root `SECURITY.md` is the security policy. GitHub private vulnerability reporting, Dependabot vulnerability alerts and security updates, secret scanning, and push protection are enabled. `.github/workflows/codeql.yml` is the advanced CodeQL setup; its latest run passed and there are no open CodeQL alerts. Renovate configuration is present, but app access/onboarding and bot activity are not confirmed.
 
 ## Response process
 

@@ -85,13 +85,13 @@ export const TEXTS_ES: Texts = {
     "Reutiliza imágenes ya importadas en cualquier carpeta o nota sin volver a copiarlas.",
   formatsHint: `Formatos admitidos: PNG, JPG, WebP, GIF y SVG. Tamaño máximo: ${MAX_IMAGE_MB} MB por archivo.`,
   storageInfo: (imagesPath: string) =>
-    `Los archivos se guardan en ${imagesPath} y no aparecen como notas ni adjuntos. Al importar, Obsicons elimina metadatos descriptivos comunes, como GPS, autor, comentarios y fechas, sin recomprimir la imagen. Conserva perfiles de color y orientación para mantener su apariencia y los fotogramas de animaciones. Todo se procesa localmente.`,
+    `Los archivos se guardan en ${imagesPath} y no aparecen como notas ni adjuntos. Al importar, IconsMotion elimina metadatos descriptivos comunes, como GPS, autor, comentarios y fechas, sin recomprimir la imagen. Conserva perfiles de color y orientación para mantener su apariencia y los fotogramas de animaciones. Todo se procesa localmente.`,
   formatError: "Este archivo no parece ser una imagen compatible.",
   storageError:
     "No se pudo guardar la imagen en la bóveda. Comprueba el espacio disponible e inténtalo de nuevo.",
   deleteFileError:
     "No se pudo eliminar el archivo de la imagen de la bóveda. Comprueba el espacio disponible e inténtalo de nuevo.",
-  saveError: "No se pudieron guardar los cambios de Obsicons. Inténtalo de nuevo.",
+  saveError: "No se pudieron guardar los cambios de IconsMotion. Inténtalo de nuevo.",
   tooLargeError: `La imagen supera el tamaño máximo permitido de ${MAX_IMAGE_MB} MB. Elige un archivo más pequeño.`,
   inUseWarning: (count: number) =>
     `Esta imagen está asignada a ${count} elementos. Si la eliminas, esos elementos dejarán de mostrarla.`,
@@ -135,8 +135,8 @@ export const TEXTS_ES: Texts = {
           : `${images} imágenes que faltaban en la bóveda`,
       );
     }
-    if (parts.length === 0) return "Obsicons: no había referencias no válidas.";
-    return `Obsicons: se limpiaron ${parts.join(" y ")}.`;
+    if (parts.length === 0) return "IconsMotion: no había referencias no válidas.";
+    return `IconsMotion: se limpiaron ${parts.join(" y ")}.`;
   },
   brandDescription:
     "Asigna iconos propios a tus carpetas y notas del Explorador de archivos. Todo se guarda localmente en tu bóveda.",
@@ -148,7 +148,7 @@ export const TEXTS_ES: Texts = {
   applyAllSizeNotice: "Tamaño aplicado a todos los iconos.",
   language: "Idioma",
   languageDescription:
-    "Elige el idioma de la interfaz de Obsicons. El modo automático detecta el idioma de Obsidian.",
+    "Elige el idioma de la interfaz de IconsMotion. El modo automático detecta el idioma de Obsidian.",
   languageAuto: "Automático",
   languageEnglish: "Inglés",
   languageSpanish: "Español",
@@ -172,13 +172,13 @@ export const TEXTS_EN: Texts = {
     "Reuse images you already imported in any folder or note without copying them again.",
   formatsHint: `Supported formats: PNG, JPG, WebP, GIF and SVG. Maximum size: ${MAX_IMAGE_MB} MB per file.`,
   storageInfo: (imagesPath: string) =>
-    `Files are stored in ${imagesPath} and do not appear as notes or attachments. On import, Obsicons removes common descriptive metadata such as GPS, author, comments, and dates without recompressing the image. It keeps color profiles and orientation to preserve appearance, along with animation frames. Processing stays local.`,
+    `Files are stored in ${imagesPath} and do not appear as notes or attachments. On import, IconsMotion removes common descriptive metadata such as GPS, author, comments, and dates without recompressing the image. It keeps color profiles and orientation to preserve appearance, along with animation frames. Processing stays local.`,
   formatError: "This file doesn't look like a supported image.",
   storageError:
     "Couldn't save the image to the vault. Check available space and try again.",
   deleteFileError:
     "Couldn't delete the image file from the vault. Check available space and try again.",
-  saveError: "Couldn't save Obsicons changes. Please try again.",
+  saveError: "Couldn't save IconsMotion changes. Please try again.",
   tooLargeError: `The image exceeds the maximum size of ${MAX_IMAGE_MB} MB. Choose a smaller file.`,
   inUseWarning: (count: number) =>
     count === 1
@@ -220,8 +220,8 @@ export const TEXTS_EN: Texts = {
         images === 1 ? "1 missing image in the vault" : `${images} missing images in the vault`,
       );
     }
-    if (parts.length === 0) return "Obsicons: there were no invalid references.";
-    return `Obsicons: cleaned up ${parts.join(" and ")}.`;
+    if (parts.length === 0) return "IconsMotion: there were no invalid references.";
+    return `IconsMotion: cleaned up ${parts.join(" and ")}.`;
   },
   brandDescription:
     "Assign custom icons to folders and notes in the File explorer. Everything is stored locally in your vault.",
@@ -233,7 +233,7 @@ export const TEXTS_EN: Texts = {
   applyAllSizeNotice: "Size applied to all icons.",
   language: "Language",
   languageDescription:
-    "Choose the language of the Obsicons interface. Automatic mode follows Obsidian's language.",
+    "Choose the language of the IconsMotion interface. Automatic mode follows Obsidian's language.",
   languageAuto: "Automatic",
   languageEnglish: "English",
   languageSpanish: "Spanish",

@@ -1,4 +1,4 @@
-# Obsicons developer guide
+# IconsMotion developer guide
 
 ## Project layout
 
@@ -16,7 +16,7 @@ The project root is the active source tree. `github/` is the self-contained publ
 | `src/texts.ts` | English and Spanish interface strings. |
 | `src/targets.ts`, `src/file-picker.ts` | Supported vault targets and native browser file picker. |
 | `tests/` | Node test files for model, service, translations, and validation behavior. |
-| `assets/obsicons-logo.webp` | First-party brand image embedded into the bundle as a data URI. |
+| `assets/iconsmotion-logo.webp` | First-party brand image embedded into the bundle as a data URI. |
 | `imagenes-de-prueba/` | Format samples and Twemoji-derived graphics. Its attribution and CC BY 4.0 notice are kept with the samples. |
 | `main.js` | Generated runtime bundle required by Obsidian; do not edit it by hand. |
 
@@ -34,7 +34,7 @@ flowchart LR
   VaultEvents[Rename/delete events] --> Service
 ```
 
-`src/main.ts` loads plugin data, constructs the service with Obsidian's vault adapter, registers the settings tab and File explorer events, and validates stored references after startup. A file chosen from the device is checked before `service.ts` writes it to `vault.configDir/plugins/obsicons/images/`. The library entry uses a stable generated identifier and relative path; assignments map vault-relative paths to those IDs. Data saves go through Obsidian's plugin data API. `service.ts` queues mutations so concurrent UI actions do not interleave writes.
+`src/main.ts` loads plugin data, migrates the previous plugin ID's settings/images when needed, constructs the service with Obsidian's vault adapter, registers the settings tab and File explorer events, and validates stored references after startup. A file chosen from the device is checked before `service.ts` writes it to `vault.configDir/plugins/iconsmotion/images/`. The library entry uses a stable generated identifier and relative path; assignments map vault-relative paths to those IDs. Data saves go through Obsidian's plugin data API. `service.ts` queues mutations so concurrent UI actions do not interleave writes.
 
 On rename, `src/model.ts` remaps assignment and size keys for the moved path and descendants. On delete, those keys are removed. The explorer renderer observes Obsidian's changing DOM and adds decorative images while preserving native row interaction. `onunload` disconnects observers and removes plugin-owned elements/styles.
 

@@ -1,7 +1,7 @@
-import type ObsiconsPlugin from "./main.ts";
+import type IconsMotionPlugin from "./main.ts";
 
-const ICON_CLASS = "obsicons-icon";
-const ICON_ERROR_CLASS = "obsicons-icon-error";
+const ICON_CLASS = "iconsmotion-icon";
+const ICON_ERROR_CLASS = "iconsmotion-icon-error";
 const ROW_SELECTOR = ".nav-file-title[data-path], .nav-folder-title[data-path]";
 const CONTAINER_SELECTOR = ".nav-files-container";
 
@@ -24,7 +24,7 @@ export class ExplorerIntegration {
     if (path) this.plugin.setSelectedPath(path);
   };
 
-  constructor(private readonly plugin: ObsiconsPlugin) {}
+  constructor(private readonly plugin: IconsMotionPlugin) {}
 
   start(): void {
     if (this.started) return;
@@ -62,7 +62,7 @@ export class ExplorerIntegration {
 
     for (const [container, observer] of this.containerObservers) {
       observer.disconnect();
-      container.style.removeProperty("--obsicons-size");
+      container.style.removeProperty("--iconsmotion-size");
     }
     this.containerObservers.clear();
     this.pendingContainers.clear();
@@ -72,7 +72,7 @@ export class ExplorerIntegration {
     for (const icon of Array.from(document.querySelectorAll<HTMLElement>(`.${ICON_CLASS}`))) {
       icon.remove();
     }
-    document.documentElement.style.removeProperty("--obsicons-size");
+    document.documentElement.style.removeProperty("--iconsmotion-size");
   }
 
   private observeBody(): void {
@@ -149,7 +149,7 @@ export class ExplorerIntegration {
     observer?.disconnect();
     this.containerObservers.delete(container);
     this.pendingContainers.delete(container);
-    container.style.removeProperty("--obsicons-size");
+    container.style.removeProperty("--iconsmotion-size");
   }
 
   private scheduleRefresh(container: HTMLElement): void {
@@ -170,7 +170,7 @@ export class ExplorerIntegration {
 
   private refreshContainer(container: HTMLElement): void {
     const size = this.plugin.service.getLogoSize();
-    container.style.setProperty("--obsicons-size", `${size}px`);
+    container.style.setProperty("--iconsmotion-size", `${size}px`);
     const rows = Array.from(container.querySelectorAll<HTMLElement>(ROW_SELECTOR));
     for (const row of rows) this.syncRow(row);
   }
@@ -208,14 +208,14 @@ export class ExplorerIntegration {
       icon = created;
     }
 
-    if (icon.dataset.obsiconsImageId !== image.id) {
-      icon.dataset.obsiconsImageId = image.id;
+    if (icon.dataset.iconsmotionImageId !== image.id) {
+      icon.dataset.iconsmotionImageId = image.id;
       icon.classList.remove(ICON_ERROR_CLASS);
       icon.src = url;
     }
 
     const size = path ? this.plugin.service.getItemLogoSize(path) : this.plugin.service.getLogoSize();
-    icon.style.setProperty("--obsicons-size", `${size}px`);
+    icon.style.setProperty("--iconsmotion-size", `${size}px`);
   }
 
   private findDirectIcon(row: HTMLElement): HTMLImageElement | null {

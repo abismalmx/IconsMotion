@@ -10,9 +10,9 @@ The applicable notice texts are available from each package in the npm registry.
 
 The graphics in `imagenes-de-prueba/` are derived from Twemoji. They are modified by rasterizing SVG sources to PNG, converting images to WebP, and producing GIF examples. The directory contains a CC BY 4.0 license copy, source URLs, per-source SHA-256 hashes, and the attribution wording in `imagenes-de-prueba/LEEME.md`.
 
-These test graphics are not covered by the first-party Obsicons custom license. Preserve their separate attribution and license when redistributing them.
+These test graphics are not covered by the first-party IconsMotion custom license. Preserve their separate attribution and license when redistributing them.
 
 ## First-party assets
 
-`assets/obsicons-logo.webp` is the Obsicons original brand image, as documented in the project README. The unused legacy `logo.png` from the working directory is not included in the publication workspace.
+`assets/iconsmotion-logo.webp` is the IconsMotion original brand image, as documented in the project README. The unused legacy `logo.png` from the working directory is not included in the publication workspace.
 

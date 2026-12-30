@@ -20,7 +20,7 @@ import {
   type ImageImportFailure,
   type LanguageSetting,
   type LibraryImage,
-  type ObsiconsData,
+  type IconsMotionData,
   type RemoveLibraryError,
 } from "./model.ts";
 import { validateImageContent, validateImageMeta } from "./validation.ts";
@@ -73,7 +73,7 @@ export interface ServiceDeps {
   adapter: FilesystemAdapter;
   configDir: string;
   fileExists: (path: string) => boolean;
-  save: (data: ObsiconsData) => Promise<void>;
+  save: (data: IconsMotionData) => Promise<void>;
   onChange?: (reason: ChangeReason) => void;
   generateId?: (existingIds: Set<string>) => string;
 }
@@ -113,22 +113,22 @@ export function defaultGenerateImageId(existingIds: Set<string>): string {
   return buildImageId(Date.now(), randomSegment(12));
 }
 
-export class ObsiconsService {
-  private data: ObsiconsData;
+export class IconsMotionService {
+  private data: IconsMotionData;
   private readonly urlCache = new Map<string, string>();
   private queue: Promise<unknown> = Promise.resolve();
   private readonly deps: ServiceDeps;
   private readonly pluginDir: string;
   private readonly imagesDir: string;
 
-  constructor(deps: ServiceDeps, initialData: ObsiconsData) {
+  constructor(deps: ServiceDeps, initialData: IconsMotionData) {
     this.deps = deps;
     this.data = initialData;
     this.pluginDir = `${normalizeConfigDir(deps.configDir)}/plugins/${PLUGIN_ID}`;
     this.imagesDir = joinPath(this.pluginDir, IMAGES_DIR);
   }
 
-  getData(): ObsiconsData {
+  getData(): IconsMotionData {
     return this.data;
   }
 
@@ -141,7 +141,7 @@ export class ObsiconsService {
       if (!isLanguageSetting(language)) return { ok: false, error: "invalid" };
       if (language === this.data.language) return { ok: true };
       const previous = this.data;
-      const next: ObsiconsData = { ...previous, language };
+      const next: IconsMotionData = { ...previous, language };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -216,7 +216,7 @@ export class ObsiconsService {
       const nextSize = clampLogoSize(size);
       if (nextSize === this.data.logoSize) return { ok: true };
       const previous = this.data;
-      const next: ObsiconsData = { ...previous, logoSize: nextSize };
+      const next: IconsMotionData = { ...previous, logoSize: nextSize };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -242,7 +242,7 @@ export class ObsiconsService {
       if (recordsEqual(itemSizes, this.data.itemSizes)) return { ok: true };
 
       const previous = this.data;
-      const next: ObsiconsData = { ...previous, itemSizes };
+      const next: IconsMotionData = { ...previous, itemSizes };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -262,7 +262,7 @@ export class ObsiconsService {
       const hasOverrides = Object.keys(this.data.itemSizes).length > 0;
       if (nextSize === this.data.logoSize && !hasOverrides) return { ok: true };
       const previous = this.data;
-      const next: ObsiconsData = { ...previous, logoSize: nextSize, itemSizes: {} };
+      const next: IconsMotionData = { ...previous, logoSize: nextSize, itemSizes: {} };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -349,7 +349,7 @@ export class ObsiconsService {
       }
 
       const previous = this.data;
-      const next: ObsiconsData = {
+      const next: IconsMotionData = {
         ...previous,
         library: [...previous.library, candidateImage],
       };
@@ -395,7 +395,7 @@ export class ObsiconsService {
       if (sameAssignment && !itemSizesChanged) return { ok: true };
 
       const previous = this.data;
-      const next: ObsiconsData = sameAssignment
+      const next: IconsMotionData = sameAssignment
         ? { ...previous, itemSizes: nextItemSizes }
         : {
             ...previous,
@@ -422,7 +422,7 @@ export class ObsiconsService {
       delete assignments[path];
       const itemSizes = { ...previous.itemSizes };
       delete itemSizes[path];
-      const next: ObsiconsData = { ...previous, assignments, itemSizes };
+      const next: IconsMotionData = { ...previous, assignments, itemSizes };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -450,7 +450,7 @@ export class ObsiconsService {
       }
 
       const previous = this.data;
-      const next: ObsiconsData = { ...previous, assignments, itemSizes };
+      const next: IconsMotionData = { ...previous, assignments, itemSizes };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -478,7 +478,7 @@ export class ObsiconsService {
       }
 
       const previous = this.data;
-      const next: ObsiconsData = { ...previous, assignments, itemSizes };
+      const next: IconsMotionData = { ...previous, assignments, itemSizes };
       this.data = next;
       try {
         await this.deps.save(next);
@@ -505,7 +505,7 @@ export class ObsiconsService {
       }
 
       const previous = this.data;
-      const next: ObsiconsData = {
+      const next: IconsMotionData = {
         ...previous,
         library: previous.library.filter((candidate) => candidate.id !== imageId),
         assignments,
@@ -614,7 +614,7 @@ export class ObsiconsService {
     try {
       this.deps.onChange(reason);
     } catch (error) {
-      console.error("Obsicons: error al actualizar la interfaz", error);
+      console.error("IconsMotion: error al actualizar la interfaz", error);
     }
   }
 

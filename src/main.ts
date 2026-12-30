@@ -1,6 +1,6 @@
 import { getLanguage, Menu, moment, Notice, Plugin, TAbstractFile, TFile } from "obsidian";
-import { sanitizeStoredData } from "./model.ts";
-import { ObsiconsService, type ChangeReason, type PersistenceResult } from "./service.ts";
+import { IMAGES_DIR, LEGACY_PLUGIN_ID, PLUGIN_ID, sanitizeStoredData } from "./model.ts";
+import { IconsMotionService, type ChangeReason, type PersistenceResult } from "./service.ts";
 import {
   getCleanedReferencesText,
   getImportErrorText,
@@ -10,7 +10,7 @@ import {
   type UiLanguage,
 } from "./texts.ts";
 import { ExplorerIntegration } from "./explorer.ts";
-import { ObsiconsSettingTab } from "./settings.ts";
+import { IconsMotionSettingTab } from "./settings.ts";
 import { ImagePickerModal } from "./modals.ts";
 import { isAssignableTarget } from "./targets.ts";
 
@@ -40,17 +40,26 @@ function detectObsidianLocale(): string {
   return "en";
 }
 
-export default class ObsiconsPlugin extends Plugin {
-  service!: ObsiconsService;
+export default class IconsMotionPlugin extends Plugin {
+  service!: IconsMotionService;
   private explorer: ExplorerIntegration | null = null;
-  private settingsTab: ObsiconsSettingTab | null = null;
+  private settingsTab: IconsMotionSettingTab | null = null;
   private selectedPath: string | null = null;
+  private legacyMigrationFailed = false;
 
   async onload(): Promise<void> {
-    const stored = await this.loadData();
+    let stored = await this.loadData();
+    let migrated = false;
+    if (stored === null || stored === undefined) {
+      const legacyData = await this.migrateLegacyData();
+      if (legacyData) {
+        stored = legacyData;
+        migrated = true;
+      }
+    }
     const initialData = sanitizeStoredData(stored);
 
-    this.service = new ObsiconsService(
+    this.service = new IconsMotionService(
       {
         adapter: this.app.vault.adapter,
         configDir: this.app.vault.configDir || ".obsidian",
@@ -61,9 +70,21 @@ export default class ObsiconsPlugin extends Plugin {
       initialData,
     );
 
+    if (migrated) {
+      const message = this.getUiLanguage() === "es"
+        ? "IconsMotion: se migraron tus ajustes e imágenes anteriores. La carpeta anterior se conservó como respaldo."
+        : "IconsMotion: your previous settings and images were migrated. The previous folder was kept as a backup.";
+      new Notice(message);
+    } else if (this.legacyMigrationFailed) {
+      const message = this.getUiLanguage() === "es"
+        ? "IconsMotion: no se pudieron migrar los datos anteriores; los archivos originales se conservaron."
+        : "IconsMotion: previous data could not be migrated; the original files were kept.";
+      new Notice(message);
+    }
+
     this.applyLogoSize(this.service.getLogoSize());
 
-    this.settingsTab = new ObsiconsSettingTab(this.app, this);
+    this.settingsTab = new IconsMotionSettingTab(this.app, this);
     this.addSettingTab(this.settingsTab);
 
     this.explorer = new ExplorerIntegration(this);
@@ -115,11 +136,59 @@ export default class ObsiconsPlugin extends Plugin {
     });
   }
 
+  private async migrateLegacyData(): Promise<ReturnType<typeof sanitizeStoredData> | null> {
+    const adapter = this.app.vault.adapter;
+    const configDir = (this.app.vault.configDir || ".obsidian").replace(/\\/g, "/").replace(/\/+$/, "");
+    const newPluginDir = `${configDir}/plugins/${PLUGIN_ID}`;
+    const oldPluginDir = `${configDir}/plugins/${LEGACY_PLUGIN_ID}`;
+    const newDataPath = `${newPluginDir}/data.json`;
+    const oldDataPath = `${oldPluginDir}/data.json`;
+
+    try {
+      if ((await adapter.exists(newDataPath)) || !(await adapter.exists(oldDataPath))) return null;
+      const data = sanitizeStoredData(JSON.parse(await adapter.read(oldDataPath)) as unknown);
+      const oldImagesDir = `${oldPluginDir}/${IMAGES_DIR}`;
+      const newImagesDir = `${newPluginDir}/${IMAGES_DIR}`;
+      if (await adapter.exists(oldImagesDir)) {
+        if (!(await adapter.exists(newImagesDir))) await adapter.mkdir(newImagesDir);
+        const { files } = await adapter.list(oldImagesDir);
+        for (const oldFilePath of files) {
+          const originalName = oldFilePath.slice(oldFilePath.lastIndexOf("/") + 1);
+          const originalRelativePath = `${IMAGES_DIR}/${originalName}`;
+          const image = data.library.find((entry) => entry.path === originalRelativePath);
+          const bytes = await adapter.readBinary(oldFilePath);
+          let targetName = originalName;
+          let targetPath = `${newImagesDir}/${targetName}`;
+          let suffix = 1;
+          while (await adapter.exists(targetPath)) {
+            const existing = new Uint8Array(await adapter.readBinary(targetPath));
+            const previous = new Uint8Array(bytes);
+            const same = existing.length === previous.length && existing.every((byte, index) => byte === previous[index]);
+            if (same) break;
+            const dot = originalName.lastIndexOf(".");
+            const stem = dot > 0 ? originalName.slice(0, dot) : originalName;
+            const ext = dot > 0 ? originalName.slice(dot) : "";
+            targetName = `legacy-${stem}-${suffix}${ext}`;
+            targetPath = `${newImagesDir}/${targetName}`;
+            suffix += 1;
+          }
+          if (image) image.path = `${IMAGES_DIR}/${targetName}`;
+          if (!(await adapter.exists(targetPath))) await adapter.writeBinary(targetPath, bytes);
+        }
+      }
+      await this.saveData(data);
+      return data;
+    } catch {
+      this.legacyMigrationFailed = true;
+      return null;
+    }
+  }
+
   onunload(): void {
     this.explorer?.destroy();
     this.explorer = null;
     this.settingsTab = null;
-    document.documentElement.style.removeProperty("--obsicons-size");
+    document.documentElement.style.removeProperty("--iconsmotion-size");
   }
 
   getUiLanguage(): UiLanguage {
@@ -286,7 +355,7 @@ export default class ObsiconsPlugin extends Plugin {
   }
 
   private applyLogoSize(size: number): void {
-    document.documentElement.style.setProperty("--obsicons-size", `${size}px`);
+    document.documentElement.style.setProperty("--iconsmotion-size", `${size}px`);
   }
 
   private async runStartupValidation(): Promise<void> {

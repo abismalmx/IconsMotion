@@ -6,9 +6,9 @@ No publiques detalles de explotación en un issue público. Informa vulnerabilid
 
 ## Alcance y modelo de seguridad
 
-Obsicons es un plugin local de Obsidian. El código inspeccionado usa las API de la bóveda y del plugin de Obsidian, y API del navegador para leer una imagen elegida por el usuario, validarla, escribirla en el directorio de configuración del plugin y mostrarla en el Explorador de archivos. El código no incluye cuentas, telemetría ni solicitudes de red. Obsidian y el sistema operativo forman parte de la base de confianza.
+IconsMotion es un plugin local de Obsidian. El código inspeccionado usa las API de la bóveda y del plugin de Obsidian, y API del navegador para leer una imagen elegida por el usuario, validarla, escribirla en el directorio de configuración del plugin y mostrarla en el Explorador de archivos. El código no incluye cuentas, telemetría ni solicitudes de red. Obsidian y el sistema operativo forman parte de la base de confianza.
 
-El plugin guarda bytes de imágenes bajo `vault.configDir/plugins/obsicons/images/` y ajustes/asignaciones en los datos del plugin de Obsidian (`data.json`). Guarda rutas relativas de elementos, identificadores de imagen, nombres visibles, formatos, tamaños e idioma. No guarda intencionalmente el contenido de notas ni rutas absolutas del dispositivo. Al importar, `src/metadata.ts` elimina metadatos identificables comunes como GPS, autor, comentarios y fechas de PNG, JPEG, WebP, GIF y SVG, sin recomprimir píxeles rasterizados ni aplanar animaciones. Conserva perfiles de color y orientación cuando hacen falta para mantener la apariencia. El procesamiento es local. Pueden permanecer metadatos propietarios desconocidos y la información visible en los píxeles no cambia.
+El plugin guarda bytes de imágenes bajo `vault.configDir/plugins/iconsmotion/images/` y ajustes/asignaciones en los datos del plugin de Obsidian (`data.json`). Guarda rutas relativas de elementos, identificadores de imagen, nombres visibles, formatos, tamaños e idioma. No guarda intencionalmente el contenido de notas ni rutas absolutas del dispositivo. Al importar, `src/metadata.ts` elimina metadatos identificables comunes como GPS, autor, comentarios y fechas de PNG, JPEG, WebP, GIF y SVG, sin recomprimir píxeles rasterizados ni aplanar animaciones. Conserva perfiles de color y orientación cuando hacen falta para mantener la apariencia. El procesamiento es local. Pueden permanecer metadatos propietarios desconocidos y la información visible en los píxeles no cambia.
 
 ## Controles implementados y límites
 
@@ -28,7 +28,7 @@ El 2026-12-29 se ejecutaron análisis locales del sistema de archivos. En el dir
 
 El directorio de trabajo original no tiene metadatos `.git`, así que no se pudo analizar su estado previo staged/untracked ni ningún historial anterior a la publicación. El historial del repositorio publicado se analizó por separado con Gitleaks y TruffleHog. Estos análisis locales no demuestran el estado de las alertas de GitHub.
 
-El repositorio público es [abismalmx/Obsicons](https://github.com/abismalmx/Obsicons). El `SECURITY.md` de su raíz es la política de seguridad. Están activadas la divulgación privada de vulnerabilidades, las alertas y actualizaciones de seguridad de Dependabot, secret scanning y push protection. `.github/workflows/codeql.yml` configura CodeQL avanzado; su última ejecución terminó correctamente y no hay alertas abiertas. La configuración de Renovate está presente, pero no se han confirmado el acceso/incorporación de la app ni la actividad del bot.
+El repositorio público es [abismalmx/IconsMotion](https://github.com/abismalmx/IconsMotion). El `SECURITY.md` de su raíz es la política de seguridad. Están activadas la divulgación privada de vulnerabilidades, las alertas y actualizaciones de seguridad de Dependabot, secret scanning y push protection. `.github/workflows/codeql.yml` configura CodeQL avanzado; su última ejecución terminó correctamente y no hay alertas abiertas. La configuración de Renovate está presente, pero no se han confirmado el acceso/incorporación de la app ni la actividad del bot.
 
 ## Proceso de respuesta
 

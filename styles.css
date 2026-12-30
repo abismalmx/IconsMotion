@@ -1,18 +1,18 @@
-/* Obsicons: estilos del plugin */
+/* IconsMotion: estilos del plugin */
 
 /* Icono decorativo en las filas del Explorador de archivos.
    El margen vertical negativo compensa el tamaño del icono para que su caja de
    diseño mida una altura de línea (1lh) y la fila nativa no cambie de altura. */
-.obsicons-icon {
+.iconsmotion-icon {
   display: inline-block;
-  width: var(--obsicons-size, 16px);
-  height: var(--obsicons-size, 16px);
+  width: var(--iconsmotion-size, 16px);
+  height: var(--iconsmotion-size, 16px);
   object-fit: contain;
   object-position: center;
   flex: 0 0 auto;
   align-self: center;
   vertical-align: middle;
-  margin-block: calc((1lh - var(--obsicons-size, 16px)) / 2);
+  margin-block: calc((1lh - var(--iconsmotion-size, 16px)) / 2);
   margin-inline-end: 4px;
   border-radius: 2px;
   pointer-events: none;
@@ -20,12 +20,12 @@
   -webkit-user-drag: none;
 }
 
-.obsicons-icon.obsicons-icon-error {
+.iconsmotion-icon.iconsmotion-icon-error {
   display: none;
 }
 
 /* Ajustes: encabezado de marca */
-.obsicons-brand-card {
+.iconsmotion-brand-card {
   display: flex;
   align-items: center;
   gap: 24px;
@@ -42,19 +42,19 @@
   );
 }
 
-.obsicons-brand-art {
+.iconsmotion-brand-art {
   flex: 0 0 auto;
   width: 220px;
   max-width: 42%;
 }
 
-.obsicons-brand-logo {
+.iconsmotion-brand-logo {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.obsicons-brand-content {
+.iconsmotion-brand-content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -62,7 +62,7 @@
   min-width: 0;
 }
 
-.obsicons-settings .obsicons-brand-title {
+.iconsmotion-settings .iconsmotion-brand-title {
   margin: 0;
   color: #e7c05a;
   font-size: 30px;
@@ -71,18 +71,18 @@
   letter-spacing: -0.02em;
 }
 
-.theme-light .obsicons-settings .obsicons-brand-title {
+.theme-light .iconsmotion-settings .iconsmotion-brand-title {
   color: #9a6a12;
 }
 
-.obsicons-brand-description {
+.iconsmotion-brand-description {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--font-ui-medium, 15px);
   line-height: 1.55;
 }
 
-.obsicons-brand-badge {
+.iconsmotion-brand-badge {
   display: inline-flex;
   align-items: center;
   padding: 4px 12px;
@@ -98,48 +98,48 @@
 }
 
 /* Ajustes */
-.obsicons-settings-heading {
+.iconsmotion-settings-heading {
   margin-top: 24px;
   margin-bottom: 6px;
   font-size: var(--font-ui-medium);
   color: var(--text-normal);
 }
 
-.obsicons-settings-description {
+.iconsmotion-settings-description {
   margin: 4px 0;
   color: var(--text-muted);
   font-size: var(--font-ui-small, 13px);
   line-height: var(--line-height-normal, 1.5);
 }
 
-.obsicons-size-value {
+.iconsmotion-size-value {
   margin-left: 8px;
   color: var(--text-muted);
   font-size: var(--font-ui-small, 13px);
   font-variant-numeric: tabular-nums;
 }
 
-.obsicons-apply-all-setting .setting-item-control {
+.iconsmotion-apply-all-setting .setting-item-control {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
 }
 
-.obsicons-apply-all-setting .setting-item-control input[type="range"] {
+.iconsmotion-apply-all-setting .setting-item-control input[type="range"] {
   width: 150px;
 }
 
-.obsicons-apply-all-button {
+.iconsmotion-apply-all-button {
   white-space: nowrap;
 }
 
-.obsicons-language-setting {
+.iconsmotion-language-setting {
   margin-top: 20px;
   padding-top: 8px;
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.obsicons-selected-info {
+.iconsmotion-selected-info {
   margin: 10px 0;
   padding: 8px 10px;
   border: 1px solid var(--background-modifier-border);
@@ -150,11 +150,11 @@
   overflow-wrap: anywhere;
 }
 
-.obsicons-selected-info.is-empty {
+.iconsmotion-selected-info.is-empty {
   color: var(--text-muted);
 }
 
-.obsicons-library-empty {
+.iconsmotion-library-empty {
   margin: 10px 0;
   padding: 16px;
   border: 1px dashed var(--background-modifier-border);
@@ -166,14 +166,14 @@
   overflow-wrap: anywhere;
 }
 
-.obsicons-library-grid {
+.iconsmotion-library-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
   margin: 12px 0;
 }
 
-.obsicons-library-item {
+.iconsmotion-library-item {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -184,7 +184,7 @@
   background: var(--background-primary);
 }
 
-.obsicons-library-thumb-wrap {
+.iconsmotion-library-thumb-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -194,7 +194,7 @@
   background: var(--background-secondary);
 }
 
-.obsicons-library-thumb {
+.iconsmotion-library-thumb {
   width: auto;
   height: auto;
   max-width: 100%;
@@ -202,14 +202,14 @@
   object-fit: contain;
 }
 
-.obsicons-library-thumb-missing {
+.iconsmotion-library-thumb-missing {
   padding: 4px;
   color: var(--text-muted);
   font-size: var(--font-ui-smaller, 11px);
   text-align: center;
 }
 
-.obsicons-library-name {
+.iconsmotion-library-name {
   overflow: hidden;
   color: var(--text-normal);
   font-size: var(--font-ui-small, 13px);
@@ -217,49 +217,49 @@
   text-overflow: ellipsis;
 }
 
-.obsicons-library-meta {
+.iconsmotion-library-meta {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller, 11px);
 }
 
-.obsicons-library-actions {
+.iconsmotion-library-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: auto;
 }
 
-.obsicons-library-actions button {
+.iconsmotion-library-actions button {
   height: auto;
   padding: 4px 8px;
   font-size: var(--font-ui-smaller, 11px);
   white-space: normal;
 }
 
-.obsicons-storage-info {
+.iconsmotion-storage-info {
   margin-top: 16px;
 }
 
 /* Modal selector de imagen */
-.obsicons-picker-target {
+.iconsmotion-picker-target {
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
-.obsicons-picker-file-row {
+.iconsmotion-picker-file-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
 
-.obsicons-picker-hint {
+.iconsmotion-picker-hint {
   margin-top: 6px;
   color: var(--text-muted);
   font-size: var(--font-ui-small, 13px);
 }
 
-.obsicons-picker-size {
+.iconsmotion-picker-size {
   margin: 14px 0 4px;
   padding: 10px 12px;
   border: 1px solid var(--background-modifier-border);
@@ -267,7 +267,7 @@
   background: var(--background-secondary);
 }
 
-.obsicons-picker-size-header {
+.iconsmotion-picker-size-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -275,25 +275,25 @@
   margin-bottom: 8px;
 }
 
-.obsicons-picker-size-label {
+.iconsmotion-picker-size-label {
   color: var(--text-normal);
   font-size: var(--font-ui-small, 13px);
   font-weight: var(--font-semibold, 600);
 }
 
-.obsicons-picker-size-value {
+.iconsmotion-picker-size-value {
   color: var(--text-muted);
   font-size: var(--font-ui-small, 13px);
   font-variant-numeric: tabular-nums;
 }
 
-.obsicons-size-controls {
+.iconsmotion-size-controls {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.obsicons-size-button {
+.iconsmotion-size-button {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -305,12 +305,12 @@
   line-height: 1;
 }
 
-.obsicons-size-button:disabled {
+.iconsmotion-size-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.obsicons-size-slider {
+.iconsmotion-size-slider {
   flex: 1 1 auto;
   width: auto;
   min-width: 0;
@@ -318,29 +318,29 @@
   accent-color: var(--interactive-accent);
 }
 
-.obsicons-size-reset-row {
+.iconsmotion-size-reset-row {
   display: flex;
   justify-content: flex-start;
   margin-top: 8px;
 }
 
-.obsicons-size-reset-button {
+.iconsmotion-size-reset-button {
   height: auto;
   padding: 3px 9px;
   font-size: var(--font-ui-smaller, 11px);
 }
 
-.obsicons-size-reset-button:disabled {
+.iconsmotion-size-reset-button:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-.obsicons-image-picker-modal h3 {
+.iconsmotion-image-picker-modal h3 {
   margin: 20px 0 8px;
   font-size: var(--font-ui-medium);
 }
 
-.obsicons-picker-grid {
+.iconsmotion-picker-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   gap: 10px;
@@ -349,7 +349,7 @@
   overflow-y: auto;
 }
 
-.obsicons-picker-item {
+.iconsmotion-picker-item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,33 +364,33 @@
   cursor: pointer;
 }
 
-.obsicons-picker-item:hover {
+.iconsmotion-picker-item:hover {
   border-color: var(--interactive-accent);
 }
 
-.obsicons-picker-item.is-current {
+.iconsmotion-picker-item.is-current {
   border-color: var(--interactive-accent);
   box-shadow: 0 0 0 1px var(--interactive-accent);
 }
 
-.obsicons-picker-item:disabled {
+.iconsmotion-picker-item:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.obsicons-picker-thumb {
+.iconsmotion-picker-thumb {
   width: 56px;
   height: 56px;
   object-fit: contain;
 }
 
-.obsicons-picker-thumb-missing {
+.iconsmotion-picker-thumb-missing {
   width: 56px;
   height: 56px;
   background: var(--background-primary);
 }
 
-.obsicons-picker-name {
+.iconsmotion-picker-name {
   max-width: 100%;
   overflow: hidden;
   color: var(--text-normal);
@@ -399,44 +399,44 @@
   text-overflow: ellipsis;
 }
 
-.obsicons-picker-current {
+.iconsmotion-picker-current {
   color: var(--text-accent);
   font-size: var(--font-ui-smaller, 11px);
 }
 
-.obsicons-confirm-message {
+.iconsmotion-confirm-message {
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
 
 @media (max-width: 700px) {
-  .obsicons-brand-card {
+  .iconsmotion-brand-card {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
     padding: 16px;
   }
 
-  .obsicons-brand-art {
+  .iconsmotion-brand-art {
     width: 170px;
     max-width: 72%;
   }
 
-  .obsicons-settings .obsicons-brand-title {
+  .iconsmotion-settings .iconsmotion-brand-title {
     font-size: 24px;
   }
 }
 
 @media (max-width: 600px) {
-  .obsicons-library-grid {
+  .iconsmotion-library-grid {
     grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   }
 
-  .obsicons-picker-grid {
+  .iconsmotion-picker-grid {
     grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   }
 
-  .obsicons-picker-item {
+  .iconsmotion-picker-item {
     min-height: 44px;
   }
 }

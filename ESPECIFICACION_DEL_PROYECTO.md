@@ -1,4 +1,4 @@
-# Especificación del proyecto: Obsicons
+# Especificación del proyecto: IconsMotion
 
 ## Estado del documento
 
@@ -10,7 +10,7 @@
 
 ## Resumen
 
-Obsicons permite asignar una imagen a cada carpeta y a cada nota de una bóveda de Obsidian. La imagen se muestra pequeña junto al nombre del elemento en el panel izquierdo, como aparece en la captura proporcionada. No se muestra en pestañas, dentro de la nota ni en otras vistas.
+IconsMotion permite asignar una imagen a cada carpeta y a cada nota de una bóveda de Obsidian. La imagen se muestra pequeña junto al nombre del elemento en el panel izquierdo, como aparece en la captura proporcionada. No se muestra en pestañas, dentro de la nota ni en otras vistas.
 
 El usuario puede elegir un archivo de imagen desde el dispositivo, reutilizar una imagen de la biblioteca del plugin, cambiar la imagen y quitarla. Las imágenes se copian y organizan en una ubicación oculta dentro de la configuración de Obsidian de la bóveda. El tamaño visible se ajusta mediante una preferencia general.
 
@@ -45,7 +45,7 @@ El usuario puede elegir un archivo de imagen desde el dispositivo, reutilizar un
 
 ### RF-01. Asignar una imagen a una carpeta
 
-En el menú contextual de una carpeta del Explorador, ofrecer **Asignar imagen**. Al seleccionarlo, permitir elegir una imagen nueva del dispositivo o una imagen de la biblioteca de Obsicons.
+En el menú contextual de una carpeta del Explorador, ofrecer **Asignar imagen**. Al seleccionarlo, permitir elegir una imagen nueva del dispositivo o una imagen de la biblioteca de IconsMotion.
 
 **Aceptación:** al terminar, la imagen aparece al lado del nombre de esa carpeta; no cambia las imágenes de sus notas o subcarpetas.
 
@@ -134,10 +134,10 @@ Renderizar la imagen como elemento decorativo pequeño junto al nombre en el Exp
 Guardar los archivos importados en:
 
 ```text
-.obsidian/plugins/obsicons/images/
+.obsidian/plugins/iconsmotion/images/
 ```
 
-La carpeta `.obsidian` contiene la configuración de Obsidian y normalmente no se muestra como carpeta corriente en el Explorador. Mantener las imágenes bajo el directorio propio de Obsicons permite identificar su propietario, reducir el desorden de adjuntos y evitar mezclarlas con las notas.
+La carpeta `.obsidian` contiene la configuración de Obsidian y normalmente no se muestra como carpeta corriente en el Explorador. Mantener las imágenes bajo el directorio propio de IconsMotion permite identificar su propietario, reducir el desorden de adjuntos y evitar mezclarlas con las notas.
 
 ### Registro de datos
 
@@ -184,7 +184,7 @@ Plugin TypeScript pequeño con responsabilidades separadas:
 - **Biblioteca de imágenes:** importar, validar, listar y borrar imágenes mediante la API de bóveda.
 - **Integración con Explorador:** añadir acciones de menú contextual y aplicar/quitar los elementos visuales en las filas de archivo.
 - **Ajustes:** controlar el tamaño y mostrar la biblioteca reutilizable.
-- **Estilos:** usar variables de Obsidian y clases propias con prefijo `obsicons-`, sin depender de selectores frágiles de temas.
+- **Estilos:** usar variables de Obsidian y clases propias con prefijo `iconsmotion-`, sin depender de selectores frágiles de temas.
 
 No se proponen dependencias externas para el MVP. La API de Obsidian y las APIs estándar del navegador cubren el alcance.
 
@@ -192,7 +192,7 @@ No se proponen dependencias externas para el MVP. La API de Obsidian y las APIs 
 
 Verificado el 28 de diciembre de 2026.
 
-| Fuente | Hallazgo | Decisión para Obsicons |
+| Fuente | Hallazgo | Decisión para IconsMotion |
 |---|---|---|
 | [Documentación oficial: menús contextuales](https://docs.obsidian.md/plugins/ui/context-menus) | La API de Obsidian permite añadir acciones a menús de archivo mediante el evento `file-menu`. | Usar el menú contextual del archivo/carpeta para asignar, cambiar y quitar imágenes. |
 | [Documentación oficial: desarrollo móvil](https://docs.obsidian.md/plugins/mobile) y [guía móvil](https://docs.obsidian.md/Plugins/Getting%20started/Mobile%20development) | La compatibilidad móvil requiere evitar APIs de Node/Electron no disponibles y considerar diferencias de Android/iOS. | Usar API de bóveda/archivos de Obsidian y selector de archivos web; declarar soporte móvil. |
@@ -216,7 +216,7 @@ No hacen falta dependencias de terceros para el MVP. El proyecto debe usar la bi
 
 - Se puede asignar, cambiar y quitar una imagen a cualquier carpeta y nota desde el Explorador.
 - Se pueden importar imágenes desde computadora y celular.
-- Los archivos quedan dentro de `.obsidian/plugins/obsicons/images/` y no aparecen como notas o adjuntos corrientes en el Explorador.
+- Los archivos quedan dentro de `.obsidian/plugins/iconsmotion/images/` y no aparecen como notas o adjuntos corrientes en el Explorador.
 - La biblioteca permite reutilizar imágenes sin duplicar el archivo.
 - El tamaño se ajusta en ajustes y el valor persiste al reiniciar Obsidian.
 - La UI solo modifica la lista del Explorador y no rompe sus nombres, acciones ni temas.
@@ -224,7 +224,7 @@ No hacen falta dependencias de terceros para el MVP. El proyecto debe usar la bi
 
 ## Supuestos pendientes de validación durante implementación
 
-- El identificador final será `obsicons`, coherente con el nombre de la carpeta de trabajo.
+- El identificador final será `iconsmotion`, coherente con el nombre de la carpeta de trabajo.
 - El control general de tamaño tendrá rango 12–40 px y valor inicial de 20 px; el desarrollador puede ajustar estos valores tras comprobar la fila nativa de Obsidian en escritorio y móvil.
 - No se establece límite máximo de archivo en producto hasta medir un umbral que funcione bien en teléfonos; la implementación debe prevenir cargas claramente excesivas y mostrar el límite elegido.
-- La carpeta de configuración del plugin debe formar parte del alcance de la sincronización que use la persona para conservar biblioteca y asignaciones entre dispositivos. Obsicons no puede garantizarlo si otro sistema excluye `.obsidian`.
+- La carpeta de configuración del plugin debe formar parte del alcance de la sincronización que use la persona para conservar biblioteca y asignaciones entre dispositivos. IconsMotion no puede garantizarlo si otro sistema excluye `.obsidian`.

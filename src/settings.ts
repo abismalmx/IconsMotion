@@ -7,15 +7,15 @@ import {
 } from "./model.ts";
 import type { Texts } from "./texts.ts";
 import { ConfirmModal } from "./modals.ts";
-import obsiconsLogo from "../assets/obsicons-logo.webp";
-import type ObsiconsPlugin from "./main.ts";
+import iconsmotionLogo from "../assets/iconsmotion-logo.webp";
+import type IconsMotionPlugin from "./main.ts";
 
-export class ObsiconsSettingTab extends PluginSettingTab {
+export class IconsMotionSettingTab extends PluginSettingTab {
   private selectedInfoEl: HTMLElement | null = null;
 
   constructor(
     app: App,
-    private readonly plugin: ObsiconsPlugin,
+    private readonly plugin: IconsMotionPlugin,
   ) {
     super(app, plugin);
   }
@@ -24,35 +24,35 @@ export class ObsiconsSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     const texts = this.plugin.getTexts();
     containerEl.empty();
-    containerEl.addClass("obsicons-settings");
+    containerEl.addClass("iconsmotion-settings");
 
     this.renderBrandHeader(containerEl, texts);
     this.renderSizeSetting(containerEl, texts);
     this.renderApplyAllSetting(containerEl, texts);
 
-    containerEl.createEl("h3", { text: texts.imageLibrary, cls: "obsicons-settings-heading" });
+    containerEl.createEl("h3", { text: texts.imageLibrary, cls: "iconsmotion-settings-heading" });
     containerEl.createEl("p", {
-      cls: "obsicons-settings-description",
+      cls: "iconsmotion-settings-description",
       text: texts.libraryDescription,
     });
     containerEl.createEl("p", {
-      cls: "obsicons-settings-description",
+      cls: "iconsmotion-settings-description",
       text: texts.formatsHint,
     });
 
-    this.selectedInfoEl = containerEl.createEl("p", { cls: "obsicons-selected-info" });
+    this.selectedInfoEl = containerEl.createEl("p", { cls: "iconsmotion-selected-info" });
     this.updateSelectionInfo();
 
     const library = this.plugin.service.getLibrary();
     if (library.length === 0) {
-      containerEl.createEl("p", { cls: "obsicons-library-empty", text: texts.libraryEmpty });
+      containerEl.createEl("p", { cls: "iconsmotion-library-empty", text: texts.libraryEmpty });
     } else {
-      const grid = containerEl.createDiv({ cls: "obsicons-library-grid" });
+      const grid = containerEl.createDiv({ cls: "iconsmotion-library-grid" });
       for (const image of library) this.renderLibraryItem(grid, image, texts);
     }
 
     containerEl.createEl("p", {
-      cls: "obsicons-settings-description obsicons-storage-info",
+      cls: "iconsmotion-settings-description iconsmotion-storage-info",
       text: texts.storageInfo(this.plugin.service.getImagesDisplayPath()),
     });
 
@@ -69,20 +69,20 @@ export class ObsiconsSettingTab extends PluginSettingTab {
   }
 
   private renderBrandHeader(containerEl: HTMLElement, texts: Texts): void {
-    const card = containerEl.createDiv({ cls: "obsicons-brand-card" });
-    const art = card.createDiv({ cls: "obsicons-brand-art", attr: { "aria-hidden": "true" } });
+    const card = containerEl.createDiv({ cls: "iconsmotion-brand-card" });
+    const art = card.createDiv({ cls: "iconsmotion-brand-art", attr: { "aria-hidden": "true" } });
     const logo = art.createEl("img", {
-      cls: "obsicons-brand-logo",
+      cls: "iconsmotion-brand-logo",
       attr: { alt: "", draggable: "false", decoding: "async" },
     });
     logo.addEventListener("error", () => art.remove());
-    logo.src = obsiconsLogo;
+    logo.src = iconsmotionLogo;
 
-    const content = card.createDiv({ cls: "obsicons-brand-content" });
-    content.createDiv({ cls: "obsicons-brand-title", text: "Obsicons" });
-    content.createEl("p", { cls: "obsicons-brand-description", text: texts.brandDescription });
+    const content = card.createDiv({ cls: "iconsmotion-brand-content" });
+    content.createDiv({ cls: "iconsmotion-brand-title", text: "IconsMotion" });
+    content.createEl("p", { cls: "iconsmotion-brand-description", text: texts.brandDescription });
     const credit = content.createEl("a", {
-      cls: "obsicons-brand-badge",
+      cls: "iconsmotion-brand-badge",
       text: texts.brandBadge,
       href: "https://github.com/abismalmx",
     });
@@ -94,9 +94,9 @@ export class ObsiconsSettingTab extends PluginSettingTab {
     const setting = new Setting(containerEl)
       .setName(texts.logoSize)
       .setDesc(texts.logoSizeDescription);
-    setting.settingEl.addClass("obsicons-default-size-setting");
+    setting.settingEl.addClass("iconsmotion-default-size-setting");
     const valueEl = setting.nameEl.createEl("span", {
-      cls: "obsicons-size-value",
+      cls: "iconsmotion-size-value",
       text: `${this.plugin.service.getLogoSize()} px`,
     });
 
@@ -124,9 +124,9 @@ export class ObsiconsSettingTab extends PluginSettingTab {
     const setting = new Setting(containerEl)
       .setName(texts.applyAllSize)
       .setDesc(texts.applyAllSizeDescription);
-    setting.settingEl.addClass("obsicons-apply-all-setting");
+    setting.settingEl.addClass("iconsmotion-apply-all-setting");
     const valueEl = setting.nameEl.createEl("span", {
-      cls: "obsicons-size-value",
+      cls: "iconsmotion-size-value",
       text: `${selectedSize} px`,
     });
 
@@ -144,7 +144,7 @@ export class ObsiconsSettingTab extends PluginSettingTab {
 
     setting.addButton((button) => {
       button.setButtonText(texts.applyAllSizeButton).setCta();
-      button.buttonEl.addClass("obsicons-apply-all-button");
+      button.buttonEl.addClass("iconsmotion-apply-all-button");
       button.onClick(async () => {
         const currentTexts = this.plugin.getTexts();
         try {
@@ -178,39 +178,39 @@ export class ObsiconsSettingTab extends PluginSettingTab {
           }
         });
       });
-    setting.settingEl.addClass("obsicons-language-setting");
+    setting.settingEl.addClass("iconsmotion-language-setting");
   }
 
   private renderLibraryItem(grid: HTMLElement, image: LibraryImage, texts: Texts): void {
-    const item = grid.createDiv({ cls: "obsicons-library-item" });
-    const thumbWrap = item.createDiv({ cls: "obsicons-library-thumb-wrap" });
+    const item = grid.createDiv({ cls: "iconsmotion-library-item" });
+    const thumbWrap = item.createDiv({ cls: "iconsmotion-library-thumb-wrap" });
     const url = this.plugin.service.getImageUrl(image);
     if (url) {
       const thumbnail = thumbWrap.createEl("img", {
-        cls: "obsicons-library-thumb",
+        cls: "iconsmotion-library-thumb",
         attr: { alt: image.name, decoding: "async", loading: "lazy", draggable: "false" },
       });
       thumbnail.src = url;
       thumbnail.addEventListener("error", () => {
         thumbnail.remove();
-        thumbWrap.createDiv({ cls: "obsicons-library-thumb-missing", text: texts.imageUnavailable });
+        thumbWrap.createDiv({ cls: "iconsmotion-library-thumb-missing", text: texts.imageUnavailable });
       });
     } else {
-      thumbWrap.createDiv({ cls: "obsicons-library-thumb-missing", text: texts.imageUnavailable });
+      thumbWrap.createDiv({ cls: "iconsmotion-library-thumb-missing", text: texts.imageUnavailable });
     }
 
-    const nameEl = item.createDiv({ cls: "obsicons-library-name", text: image.name });
+    const nameEl = item.createDiv({ cls: "iconsmotion-library-name", text: image.name });
     nameEl.setAttribute("title", image.name);
 
     const count = this.plugin.service.getAssignmentCount(image.id);
     item.createDiv({
-      cls: "obsicons-library-meta",
+      cls: "iconsmotion-library-meta",
       text: count === 0 ? texts.usageUnassigned : texts.usageAssigned(count),
     });
 
-    const actions = item.createDiv({ cls: "obsicons-library-actions" });
+    const actions = item.createDiv({ cls: "iconsmotion-library-actions" });
     const assignButton = actions.createEl("button", {
-      cls: "obsicons-library-assign",
+      cls: "iconsmotion-library-assign",
       text: texts.assignToSelected,
       attr: { type: "button", title: texts.assignToSelectedTitle },
     });
@@ -219,7 +219,7 @@ export class ObsiconsSettingTab extends PluginSettingTab {
     });
 
     const deleteButton = actions.createEl("button", {
-      cls: "mod-warning obsicons-library-delete",
+      cls: "mod-warning iconsmotion-library-delete",
       text: texts.deleteImage,
       attr: { type: "button", title: texts.deleteImageTitle },
     });

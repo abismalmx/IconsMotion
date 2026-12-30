@@ -2,7 +2,7 @@ import { App, Modal, Notice } from "obsidian";
 import { MAX_LOGO_SIZE, MIN_LOGO_SIZE } from "./model.ts";
 import { pickImageFile } from "./file-picker.ts";
 import type { Texts } from "./texts.ts";
-import type ObsiconsPlugin from "./main.ts";
+import type IconsMotionPlugin from "./main.ts";
 
 export class ImagePickerModal extends Modal {
   private importButton: HTMLButtonElement | null = null;
@@ -10,7 +10,7 @@ export class ImagePickerModal extends Modal {
   private chosenSize: number | null = null;
 
   constructor(
-    private readonly plugin: ObsiconsPlugin,
+    private readonly plugin: IconsMotionPlugin,
     private readonly targetPath: string,
     private readonly heading: string,
   ) {
@@ -21,17 +21,17 @@ export class ImagePickerModal extends Modal {
     const { contentEl } = this;
     const texts = this.plugin.getTexts();
     contentEl.empty();
-    contentEl.addClass("obsicons-image-picker-modal");
+    contentEl.addClass("iconsmotion-image-picker-modal");
 
     contentEl.createEl("h2", { text: this.heading });
 
     const target = this.plugin.app.vault.getAbstractFileByPath(this.targetPath);
     contentEl.createEl("p", {
-      cls: "obsicons-picker-target",
+      cls: "iconsmotion-picker-target",
       text: target ? texts.pickerTarget(target.name) : texts.pickerTargetFallback,
     });
 
-    const fileRow = contentEl.createDiv({ cls: "obsicons-picker-file-row" });
+    const fileRow = contentEl.createDiv({ cls: "iconsmotion-picker-file-row" });
     const importButton = fileRow.createEl("button", {
       cls: "mod-cta",
       text: texts.chooseFile,
@@ -42,7 +42,7 @@ export class ImagePickerModal extends Modal {
       void this.handleChooseFile();
     });
 
-    contentEl.createEl("p", { cls: "obsicons-picker-hint", text: texts.formatsHint });
+    contentEl.createEl("p", { cls: "iconsmotion-picker-hint", text: texts.formatsHint });
     this.renderSizeControl(contentEl, texts);
     contentEl.createEl("h3", { text: texts.imageLibrary });
 
@@ -50,12 +50,12 @@ export class ImagePickerModal extends Modal {
     const currentImageId = this.plugin.service.getAssignment(this.targetPath);
 
     if (library.length === 0) {
-      contentEl.createEl("p", { cls: "obsicons-library-empty", text: texts.libraryEmpty });
+      contentEl.createEl("p", { cls: "iconsmotion-library-empty", text: texts.libraryEmpty });
     } else {
-      const grid = contentEl.createDiv({ cls: "obsicons-picker-grid" });
+      const grid = contentEl.createDiv({ cls: "iconsmotion-picker-grid" });
       for (const image of library) {
         const button = grid.createEl("button", {
-          cls: "obsicons-picker-item",
+          cls: "iconsmotion-picker-item",
           attr: {
             type: "button",
             title: texts.selectImageToAssign(image.name),
@@ -68,14 +68,14 @@ export class ImagePickerModal extends Modal {
         }
         const url = this.plugin.service.getImageUrl(image);
         const thumb = button.createEl("img", {
-          cls: "obsicons-picker-thumb",
+          cls: "iconsmotion-picker-thumb",
           attr: { alt: image.name, decoding: "async", loading: "lazy", draggable: "false" },
         });
         if (url) thumb.src = url;
-        else thumb.addClass("obsicons-picker-thumb-missing");
-        button.createDiv({ cls: "obsicons-picker-name", text: image.name });
+        else thumb.addClass("iconsmotion-picker-thumb-missing");
+        button.createDiv({ cls: "iconsmotion-picker-name", text: image.name });
         if (image.id === currentImageId) {
-          button.createDiv({ cls: "obsicons-picker-current", text: texts.currentImageBadge });
+          button.createDiv({ cls: "iconsmotion-picker-current", text: texts.currentImageBadge });
         }
         button.addEventListener("click", () => {
           void this.handlePickLibraryImage(image.id);
@@ -104,17 +104,17 @@ export class ImagePickerModal extends Modal {
     let current = assigned ? service.getItemLogoSize(this.targetPath) : defaultSize;
     this.chosenSize = current;
 
-    const section = containerEl.createDiv({ cls: "obsicons-picker-size" });
-    const header = section.createDiv({ cls: "obsicons-picker-size-header" });
-    header.createEl("span", { cls: "obsicons-picker-size-label", text: texts.itemLogoSize });
+    const section = containerEl.createDiv({ cls: "iconsmotion-picker-size" });
+    const header = section.createDiv({ cls: "iconsmotion-picker-size-header" });
+    header.createEl("span", { cls: "iconsmotion-picker-size-label", text: texts.itemLogoSize });
     const valueEl = header.createEl("span", {
-      cls: "obsicons-picker-size-value",
+      cls: "iconsmotion-picker-size-value",
       text: `${current} px`,
     });
 
-    const controls = section.createDiv({ cls: "obsicons-size-controls" });
+    const controls = section.createDiv({ cls: "iconsmotion-size-controls" });
     const decrease = controls.createEl("button", {
-      cls: "obsicons-size-button",
+      cls: "iconsmotion-size-button",
       text: "−",
       attr: {
         type: "button",
@@ -123,7 +123,7 @@ export class ImagePickerModal extends Modal {
       },
     });
     const slider = controls.createEl("input", {
-      cls: "obsicons-size-slider",
+      cls: "iconsmotion-size-slider",
       attr: {
         type: "range",
         min: String(MIN_LOGO_SIZE),
@@ -134,7 +134,7 @@ export class ImagePickerModal extends Modal {
       },
     });
     const increase = controls.createEl("button", {
-      cls: "obsicons-size-button",
+      cls: "iconsmotion-size-button",
       text: "+",
       attr: {
         type: "button",
@@ -143,9 +143,9 @@ export class ImagePickerModal extends Modal {
       },
     });
 
-    const resetRow = section.createDiv({ cls: "obsicons-size-reset-row" });
+    const resetRow = section.createDiv({ cls: "iconsmotion-size-reset-row" });
     const resetButton = resetRow.createEl("button", {
-      cls: "obsicons-size-reset-button",
+      cls: "iconsmotion-size-reset-button",
       text: texts.useDefaultLogoSize(defaultSize),
       attr: { type: "button" },
     });
@@ -193,7 +193,7 @@ export class ImagePickerModal extends Modal {
       this.importButton.disabled = importing;
       this.importButton.setText(importing ? texts.importImage : texts.chooseFile);
     }
-    const libraryButtons = this.contentEl.querySelectorAll<HTMLButtonElement>(".obsicons-picker-item");
+    const libraryButtons = this.contentEl.querySelectorAll<HTMLButtonElement>(".iconsmotion-picker-item");
     for (const button of Array.from(libraryButtons)) button.disabled = importing;
   }
 
@@ -261,9 +261,9 @@ export class ConfirmModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.addClass("obsicons-confirm-modal");
+    contentEl.addClass("iconsmotion-confirm-modal");
     contentEl.createEl("h2", { text: this.options.title });
-    contentEl.createEl("p", { cls: "obsicons-confirm-message", text: this.options.message });
+    contentEl.createEl("p", { cls: "iconsmotion-confirm-message", text: this.options.message });
 
     const buttons = contentEl.createDiv({ cls: "modal-button-container" });
     const cancelButton = buttons.createEl("button", {

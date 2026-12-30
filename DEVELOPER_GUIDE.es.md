@@ -1,4 +1,4 @@
-# Guía para desarrolladores de Obsicons
+# Guía para desarrolladores de IconsMotion
 
 ## Estructura del proyecto
 
@@ -16,7 +16,7 @@ La raíz del proyecto es el árbol activo del código fuente. `github/` es la co
 | `src/texts.ts` | Textos de interfaz en español e inglés. |
 | `src/targets.ts`, `src/file-picker.ts` | Elementos admitidos de la bóveda y selector de archivos del navegador. |
 | `tests/` | Pruebas de modelo, servicio, traducciones y validación ejecutadas con Node. |
-| `assets/obsicons-logo.webp` | Imagen de marca propia incrustada en el bundle como data URI. |
+| `assets/iconsmotion-logo.webp` | Imagen de marca propia incrustada en el bundle como data URI. |
 | `imagenes-de-prueba/` | Ejemplos de formatos y gráficos derivados de Twemoji. La atribución y aviso CC BY 4.0 están junto a ellos. |
 | `main.js` | Bundle de ejecución generado y requerido por Obsidian; no editarlo manualmente. |
 
@@ -34,7 +34,7 @@ flowchart LR
   VaultEvents[Eventos de renombrado/borrado] --> Service
 ```
 
-`src/main.ts` carga los datos, construye el servicio con el adaptador de la bóveda de Obsidian, registra la pestaña de ajustes y eventos del Explorador, y valida las referencias guardadas al iniciar. Una imagen elegida del dispositivo se valida antes de que `service.ts` la escriba en `vault.configDir/plugins/obsicons/images/`. La biblioteca usa un identificador estable y una ruta relativa; las asignaciones relacionan rutas de la bóveda con esos identificadores. Los datos se guardan mediante la API de Obsidian. `service.ts` encola mutaciones para evitar que acciones concurrentes mezclen escrituras.
+`src/main.ts` carga los datos, migra los ajustes e imágenes del ID anterior si hace falta, construye el servicio con el adaptador de la bóveda de Obsidian, registra la pestaña de ajustes y eventos del Explorador, y valida las referencias guardadas al iniciar. Una imagen elegida del dispositivo se valida antes de que `service.ts` la escriba en `vault.configDir/plugins/iconsmotion/images/`. La biblioteca usa un identificador estable y una ruta relativa; las asignaciones relacionan rutas de la bóveda con esos identificadores. Los datos se guardan mediante la API de Obsidian. `service.ts` encola mutaciones para evitar que acciones concurrentes mezclen escrituras.
 
 Al renombrar, `src/model.ts` actualiza claves de asignaciones y tamaños del elemento y sus descendientes. Al borrar, elimina esas claves. El renderizador del Explorador observa los cambios en el DOM de Obsidian y añade imágenes decorativas sin interferir con la interacción nativa. `onunload` desconecta observadores y quita elementos/estilos propios.
 

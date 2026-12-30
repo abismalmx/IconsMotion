@@ -1,6 +1,6 @@
 # License scope and contact
 
-The first-party Obsicons source code, plugin UI, documentation, and original brand asset are covered by the custom terms in [`LICENSE`](LICENSE). The terms permit noncommercial use, modification, and distribution under their conditions. They require every distributed copy, including a distributed fork or modified version, to retain the visible author credit in the plugin settings or an equivalent screen. Use **Creado por abismalmx** in Spanish or **Created by abismalmx** in English, linked to <https://github.com/abismalmx>.
+The first-party IconsMotion source code, plugin UI, documentation, and original brand asset are covered by the custom terms in [`LICENSE`](LICENSE). The terms permit noncommercial use, modification, and distribution under their conditions. They require every distributed copy, including a distributed fork or modified version, to retain the visible author credit in the plugin settings or an equivalent screen. Use **Creado por abismalmx** in Spanish or **Created by abismalmx** in English, linked to <https://github.com/abismalmx>.
 
 This is a custom license, not the unmodified PolyForm Noncommercial license and not an OSI-approved open source license. Its wording should receive qualified legal review before public release.
 

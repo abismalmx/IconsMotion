@@ -24,7 +24,7 @@ import {
   sanitizeLanguageSetting,
   sanitizeStoredData,
   type LibraryImage,
-  type ObsiconsData,
+  type IconsMotionData,
 } from "../src/model.ts";
 
 function image(overrides: Partial<LibraryImage> = {}): LibraryImage {
@@ -91,7 +91,7 @@ test("valida rutas de la bóveda y rutas internas de la biblioteca", () => {
   assert.equal(isValidVaultPath("Carpeta//Nota.md"), false);
   assert.equal(isValidVaultPath("Carpeta/../Nota.md"), false);
   assert.equal(isValidVaultPath("Carpeta\\Nota.md"), false);
-  assert.equal(isValidVaultPath(".obsidian/plugins/obsicons/data.json"), false);
+  assert.equal(isValidVaultPath(".obsidian/plugins/iconsmotion/data.json"), false);
 
   assert.equal(isValidLibraryPath("images/img-abc.png"), true);
   assert.equal(isValidLibraryPath("images/../fuera.png"), false);
@@ -266,7 +266,7 @@ test("compara mapas de asignaciones", () => {
 });
 
 test("limpia referencias inválidas al iniciar", () => {
-  const data: ObsiconsData = {
+  const data: IconsMotionData = {
     schemaVersion: 2,
     logoSize: 16,
     language: "auto",

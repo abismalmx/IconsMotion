@@ -3,17 +3,17 @@ import assert from "node:assert/strict";
 import {
   createDefaultData,
   type LibraryImage,
-  type ObsiconsData,
+  type IconsMotionData,
 } from "../src/model.ts";
 import {
-  ObsiconsService,
+  IconsMotionService,
   type ChangeReason,
   type FilesystemAdapter,
   type ServiceDeps,
 } from "../src/service.ts";
 import type { ImportImageInput } from "../src/service.ts";
 
-const PLUGIN_DIR = ".obsidian/plugins/obsicons";
+const PLUGIN_DIR = ".obsidian/plugins/iconsmotion";
 const IMAGES_DIR = PLUGIN_DIR + "/images";
 const encoder = new TextEncoder();
 
@@ -79,7 +79,7 @@ function makeImage(id: string, format: LibraryImage["format"] = "png"): LibraryI
   return { id, name: id + "." + format, path: "images/" + id + "." + format, format };
 }
 
-function makeData(partial: Partial<ObsiconsData> = {}): ObsiconsData {
+function makeData(partial: Partial<IconsMotionData> = {}): IconsMotionData {
   return { ...createDefaultData(), ...partial };
 }
 
@@ -97,12 +97,12 @@ function importInput(
   };
 }
 
-function createHarness(options: { initial?: Partial<ObsiconsData>; ids?: string[] } = {}) {
+function createHarness(options: { initial?: Partial<IconsMotionData>; ids?: string[] } = {}) {
   const adapter = new FakeAdapter();
   const paths = new Set<string>();
   const reasons: ChangeReason[] = [];
-  let saveCalls: ObsiconsData[] = [];
-  let saved: ObsiconsData | null = null;
+  let saveCalls: IconsMotionData[] = [];
+  let saved: IconsMotionData | null = null;
   let saveCount = 0;
   let failSave = false;
   const ids = options.ids ? [...options.ids] : [];
@@ -115,7 +115,7 @@ function createHarness(options: { initial?: Partial<ObsiconsData>; ids?: string[
     save: async (data) => {
       if (failSave) throw new Error("save failed");
       saveCount += 1;
-      const clone = JSON.parse(JSON.stringify(data)) as ObsiconsData;
+      const clone = JSON.parse(JSON.stringify(data)) as IconsMotionData;
       saveCalls.push(clone);
       saved = clone;
     },
@@ -130,7 +130,7 @@ function createHarness(options: { initial?: Partial<ObsiconsData>; ids?: string[
       : undefined,
   };
 
-  const service = new ObsiconsService(deps, makeData(options.initial));
+  const service = new IconsMotionService(deps, makeData(options.initial));
 
   return {
     service,
@@ -646,7 +646,7 @@ test("trata como inválida la asignación si la comprobación de existencia fall
     },
     save: async () => undefined,
   };
-  const service = new ObsiconsService(deps, {
+  const service = new IconsMotionService(deps, {
     ...makeData(),
     library: [makeImage("img-a")],
   });
