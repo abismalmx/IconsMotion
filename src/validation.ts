@@ -177,9 +177,8 @@ export function validateSvgText(text: string): boolean {
   if (!root || root.name !== "svg") return false;
   if (!root.selfClosing && !/<\/svg\s*>/i.test(text)) return false;
 
-  const withoutComments = text.replace(/<!--[\s\S]*?-->/g, "");
   for (const pattern of BLOCKED_SVG_PATTERNS) {
-    if (pattern.test(withoutComments)) return false;
+    if (pattern.test(text)) return false;
   }
   return true;
 }

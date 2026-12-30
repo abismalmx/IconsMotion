@@ -105,7 +105,7 @@ test("acepta SVG válidos con prólogo, comentarios y DOCTYPE sin entidades", ()
 <!-- comentario -->
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>`), true);
-  assert.equal(validateSvgText("<!-- <script>alert(1)</script> --><svg></svg>"), true);
+  assert.equal(validateSvgText("<!-- <script>alert(1)</script> --><svg></svg>"), false);
 });
 
 test("rechaza SVG con contenido activo, HTML o referencias externas", () => {

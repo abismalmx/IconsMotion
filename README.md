@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="assets/obsicons-logo.webp" alt="Obsicons logo" width="150" />
+
 # Obsicons
 
 **English** · [Leer en español](README.es.md)
+
+</div>
 
 Obsicons is an Obsidian plugin that displays a custom image beside each selected folder or Markdown note in the File explorer. It stores images and assignments in the local vault and works on desktop and mobile.
 
@@ -41,5 +47,5 @@ npm test
 npm run build     # typecheck and create production main.js
 ```
 
-See the [developer guide](DEVELOPER_GUIDE.md) for the source map and workflow details. Report issues through the repository's GitHub Issues page once this project is published there.
+See the [developer guide](DEVELOPER_GUIDE.md) for the source map and workflow details. Report issues on [GitHub Issues](https://github.com/abismalmx/Obsicons/issues).
 
